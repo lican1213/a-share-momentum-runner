@@ -2,7 +2,7 @@
 id: GENERATED-COMMITS
 type: log
 status: maintained
-updated: 2026-11-28
+updated: 2026-11-30
 ---
 # 全部Git提交历史（自动索引）
 
@@ -12,6 +12,11 @@ This file lists **every commit available in this checkout**, not merely curated 
 
 | Date | Commit | Author | Change |
 | --- | --- | --- | --- |
+| 2026-11-29 | [a113607e9e](https://github.com/lican1213/a-share-momentum-runner/commit/a113607e9e0dc715f4e2a9da8d035271f125566f) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 46321493126 [skip ci] |
+| 2026-11-29 | [3cb783097c](https://github.com/lican1213/a-share-momentum-runner/commit/3cb783097c5feb4551c9bfb72177c26ce693d883) | github-actions[bot] | records(exp0012): route event and append paper evidence 46321440847 [skip ci] |
+| 2026-11-29 | [e058f55b09](https://github.com/lican1213/a-share-momentum-runner/commit/e058f55b0900ccae2f32a1818a91bce8dff46fb1) | github-actions[bot] | records(v3): append source-hashed four-ETF replay 46321371719-a1 |
+| 2026-11-30 | [85afadbecf](https://github.com/lican1213/a-share-momentum-runner/commit/85afadbecf3641ee1066468e2e54084456853af1) | Can Li | Append verified CSI300 ordinary float market values for Nov 25–26 |
+| 2026-11-27 | [ef580dd0c4](https://github.com/lican1213/a-share-momentum-runner/commit/ef580dd0c434935f3b6c11d63f8694793f278ba5) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-11-27 | [64985da1eb](https://github.com/lican1213/a-share-momentum-runner/commit/64985da1eb2beef5ad4efe2bf17a06c92ea957c3) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-11-27 | [c3d3590bde](https://github.com/lican1213/a-share-momentum-runner/commit/c3d3590bde97d495b7c85e205e1c8d47a8710391) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 46058102809 [skip ci] |
 | 2026-11-27 | [194d63855e](https://github.com/lican1213/a-share-momentum-runner/commit/194d63855ed36fef3ab3b286ce8ed3851473fd31) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
