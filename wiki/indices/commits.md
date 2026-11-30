@@ -12,6 +12,12 @@ This file lists **every commit available in this checkout**, not merely curated 
 
 | Date | Commit | Author | Change |
 | --- | --- | --- | --- |
+| 2026-11-30 | [f65c6d97c1](https://github.com/lican1213/a-share-momentum-runner/commit/f65c6d97c1958c0e96cbc80be60cfccc8c4f33d2) | Can Li | fix: verify V5 report ledger before rendering all account claims (#34) |
+| 2026-11-30 | [ab31ef5acb](https://github.com/lican1213/a-share-momentum-runner/commit/ab31ef5acb10297995caf8062b1eff1930dc2cc6) | Can Li | docs: record account output trust boundary and separate live delivery gate |
+| 2026-11-30 | [f687bffc2c](https://github.com/lican1213/a-share-momentum-runner/commit/f687bffc2c4f2943f537781f165096f6adaf7136) | Can Li | fix: reject malformed decision ID before set comparison |
+| 2026-11-30 | [88d09b041d](https://github.com/lican1213/a-share-momentum-runner/commit/88d09b041d32789475dfdd24831e83075bdada8a) | Can Li | test: use verified fixtures and reject all untrusted account values in both views |
+| 2026-11-30 | [3e35c3f5e4](https://github.com/lican1213/a-share-momentum-runner/commit/3e35c3f5e42504d69d75bb4ad8e228c74ae33f2d) | Can Li | fix: fail closed on V5 account evidence before rendering any account values |
+| 2026-11-30 | [c19d5e5582](https://github.com/lican1213/a-share-momentum-runner/commit/c19d5e55823d461ab88add24e867eaf2ae308e03) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-11-30 | [6f589ea5e9](https://github.com/lican1213/a-share-momentum-runner/commit/6f589ea5e9de0d4431baaf9cec1c012c11422f41) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 46348747947 [skip ci] |
 | 2026-11-30 | [30e4d31458](https://github.com/lican1213/a-share-momentum-runner/commit/30e4d314582fb4885328ded1f8736ddcb46dfd73) | github-actions[bot] | records(exp0012): route event and append paper evidence 46348690319 [skip ci] |
 | 2026-11-30 | [afb573484b](https://github.com/lican1213/a-share-momentum-runner/commit/afb573484be6e8126ab2f504da4de4ad93dc1647) | github-actions[bot] | records(v3): append source-hashed four-ETF replay 46348619074-a1 |
