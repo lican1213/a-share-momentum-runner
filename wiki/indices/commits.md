@@ -12,6 +12,15 @@ This file lists **every commit available in this checkout**, not merely curated 
 
 | Date | Commit | Author | Change |
 | --- | --- | --- | --- |
+| 2026-11-30 | [948dec26de](https://github.com/lican1213/a-share-momentum-runner/commit/948dec26dee9e2c8f23f54eae892a2159689ca11) | Can Li | Fix V5 daily report readback and dated SZSE fallback |
+| 2026-11-30 | [fcf43f527e](https://github.com/lican1213/a-share-momentum-runner/commit/fcf43f527ece9370f3a2cddef00b047aee647ec9) | Can Li | docs: record report readback incident, scoped source fallback and open gates |
+| 2026-11-30 | [231e4a13c0](https://github.com/lican1213/a-share-momentum-runner/commit/231e4a13c06aafae604a2ab0a55f2836d9c1a92f) | Can Li | test: partial historical SZSE response triggers dated fallback without backdating |
+| 2026-11-30 | [667184e69f](https://github.com/lican1213/a-share-momentum-runner/commit/667184e69f7331540b907d55a3459c48fdf78965) | Can Li | fix: retry existing dated SZSE fallback for missing recent trading sessions |
+| 2026-11-30 | [97b39c62c0](https://github.com/lican1213/a-share-momentum-runner/commit/97b39c62c077fa9a78e793d372795c91b23cfe3b) | Can Li | fix: label active V5 and complete research proxy without overstating official validation |
+| 2026-11-30 | [56b01ded67](https://github.com/lican1213/a-share-momentum-runner/commit/56b01ded673991374f292a7dd96c05acdbb01895) | Can Li | test: current daily readback on real Nov 27 V5 ledger and tamper/repeat cases |
+| 2026-11-30 | [59b0ceeb0c](https://github.com/lican1213/a-share-momentum-runner/commit/59b0ceeb0c60f7a9127a0a585935bba9530bf7d9) | Can Li | fix: stop retired V1/V2 daily compiler from overwriting active V5 view |
+| 2026-11-30 | [bcb2fa8554](https://github.com/lican1213/a-share-momentum-runner/commit/bcb2fa8554ad443a10640c1950613728ca6777a8) | Can Li | fix: derive current daily V5 report from existing verified Wiki evidence |
+| 2026-11-29 | [431bbd08d0](https://github.com/lican1213/a-share-momentum-runner/commit/431bbd08d072c634cc37a67a089d55ee3f11f273) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-11-29 | [a113607e9e](https://github.com/lican1213/a-share-momentum-runner/commit/a113607e9e0dc715f4e2a9da8d035271f125566f) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 46321493126 [skip ci] |
 | 2026-11-29 | [3cb783097c](https://github.com/lican1213/a-share-momentum-runner/commit/3cb783097c5feb4551c9bfb72177c26ce693d883) | github-actions[bot] | records(exp0012): route event and append paper evidence 46321440847 [skip ci] |
 | 2026-11-29 | [e058f55b09](https://github.com/lican1213/a-share-momentum-runner/commit/e058f55b0900ccae2f32a1818a91bce8dff46fb1) | github-actions[bot] | records(v3): append source-hashed four-ETF replay 46321371719-a1 |
