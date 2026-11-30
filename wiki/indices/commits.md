@@ -12,6 +12,9 @@ This file lists **every commit available in this checkout**, not merely curated 
 
 | Date | Commit | Author | Change |
 | --- | --- | --- | --- |
+| 2026-11-30 | [87fe04bdef](https://github.com/lican1213/a-share-momentum-runner/commit/87fe04bdefb982dbe57802e050149671a947672e) | github-actions[bot] | data: archive actual ETF provider attempt 46353957552 [skip ci] |
+| 2026-11-30 | [bd8f634c78](https://github.com/lican1213/a-share-momentum-runner/commit/bd8f634c7800bd368b8de948590cfeb1ebb1127e) | Can Li | docs: close verified report integrity gates and retain natural delivery gate [skip ci] |
+| 2026-11-30 | [9f5988a912](https://github.com/lican1213/a-share-momentum-runner/commit/9f5988a912386d6046dfa2f1129d475b3c5c6dca) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-11-30 | [f65c6d97c1](https://github.com/lican1213/a-share-momentum-runner/commit/f65c6d97c1958c0e96cbc80be60cfccc8c4f33d2) | Can Li | fix: verify V5 report ledger before rendering all account claims (#34) |
 | 2026-11-30 | [ab31ef5acb](https://github.com/lican1213/a-share-momentum-runner/commit/ab31ef5acb10297995caf8062b1eff1930dc2cc6) | Can Li | docs: record account output trust boundary and separate live delivery gate |
 | 2026-11-30 | [f687bffc2c](https://github.com/lican1213/a-share-momentum-runner/commit/f687bffc2c4f2943f537781f165096f6adaf7136) | Can Li | fix: reject malformed decision ID before set comparison |
