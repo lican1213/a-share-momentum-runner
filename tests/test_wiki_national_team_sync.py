@@ -242,3 +242,33 @@ def test_v5_all_batch_errors_and_later_router_without_provenance(tmp_path):
     route_path.write_text(json.dumps(route))
     generate(tmp_path, now="2026-11-22")
     assert "MATCHED_SOURCE_SNAPSHOT" in (tmp_path/"wiki/compiled/briefing.md").read_text()
+
+
+def test_current_daily_uses_real_v5_not_retired_companions(tmp_path, monkeypatch):
+    from national_team import daily_report
+    root=Path(__file__).resolve().parents[1]
+    run="46321493126-a1.json"
+    for folder in ("national_team_paper_accounts_v5", "national_team_left_outcomes_v5"):
+        p=root/"records"/folder/"2026-11-30"/run
+        save(tmp_path,folder,run,json.loads(p.read_text(encoding="utf-8")))
+    generate(tmp_path,now="2026-11-30")
+    daily=tmp_path/"wiki/compiled/national_team_daily.md"
+    original=daily.read_text(encoding="utf-8")
+    assert "2026-11-27" in original and "MATCHED_SNAPSHOT" in original
+    assert "R_BOUNCE 持仓 601138 100股" in original
+    assert "SHALLOW_DIP 本市场日平仓 002142" in original
+    assert "310.46" in original and "-409.89" in original
+    assert "V2 S1（ETF资金强度" not in original
+    monkeypatch.setattr(daily_report,"ROOT",tmp_path)
+    daily_report.main()
+    assert daily.read_text(encoding="utf-8")==original
+    generate(tmp_path,now="2026-11-30")
+    assert daily.read_text(encoding="utf-8")==original
+    p=tmp_path/"records/national_team_paper_accounts_v5/2026-10-28"/run
+    ledger=json.loads(p.read_text())
+    ledger["accounts"]["R_BOUNCE"]["positions"][0]["shares"]=999
+    p.write_text(json.dumps(ledger))
+    generate(tmp_path,now="2026-11-30")
+    revised=daily.read_text(encoding="utf-8")
+    assert "NOT_VERIFIED" in revised
+    assert "R_BOUNCE 持仓" not in revised
