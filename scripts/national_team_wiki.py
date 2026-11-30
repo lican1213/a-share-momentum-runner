@@ -180,7 +180,52 @@ def generate(root:Path,*,now:str, records:list[tuple[str,Path,dict]]|None=None)-
             info.append(f"- 资金证据降级：信号日 {r.get('signal_session')} 的交易所四ETF份额/NAV未齐；"
                         f"最近源端完整日 {complete.get('trade_date', '未知')}；"
                         "当前份额代理不是当日完整官方资金信号。")
+    # One trust boundary for both derived views: never render account-derived
+    # money, counts, or execution status before the existing evidence gate.
+    linked = False
+    decision_conflict = False
     if ledger:
+        _,_,r=ledger
+        decision_pairs = [(arm, d) for arm, account in r.get("accounts", {}).items()
+                          for d in account.get("decisions", [])]
+        decisions = [d for _, d in decision_pairs]
+        ids = [d.get("id") for d in decisions]
+        decision_conflict = (len(ids) != len(set(ids)) or
+                             any(not isinstance(key, str) or len(key.split(":")) != 3 or
+                                 key.split(":")[1] != arm
+                                 for arm, d in decision_pairs for key in [d.get("id")]))
+        if decision_conflict:
+            info.append("- EVIDENCE_CONFLICT：账户决策ID重复、缺失或所属组不符；"
+                        "累计入场与跳过数量不得当作已验证数据。")
+        if outcomes:
+            _, _, outcome = outcomes
+            paper_account = r
+            arms = {"SHALLOW_DIP", "DEEP_DIP", "R_BOUNCE", "EARLY_ENTRY"}
+            actual_accounts = paper_account.get("accounts") or {}
+            summaries = outcome.get("paper_account_summary") or {}
+            linked = (set(actual_accounts) == arms and set(summaries) == arms
+                      and not decision_conflict
+                      and paper_account.get("trade_authorized") is False
+                      and outcome.get("trade_authorized") is False
+                      and paper_account.get("broker_orders") == []
+                      and outcome.get("broker_orders") == []
+                      and bool(outcome.get("paper_account_snapshot_sha256"))
+                      and outcome.get("paper_account_snapshot_sha256") == paper_account.get("snapshot_sha256")
+                      and bool(paper_account.get("github_run_id"))
+                      and outcome.get("github_run_id") == paper_account.get("github_run_id")
+                      and ledger[1].name == outcomes[1].name
+                      and digest({k: v for k, v in paper_account.items() if k != "snapshot_sha256"})
+                      == paper_account.get("snapshot_sha256")
+                      and digest({k: v for k, v in outcome.items() if k != "snapshot_sha256"})
+                      == outcome.get("snapshot_sha256")
+                      and all(isinstance(summaries[arm], dict) and summaries[arm] == actual_accounts[arm].get("summary")
+                              for arm in arms))
+        info.append(f"- OHLC反馈与连续账本读回：{'MATCHED_SNAPSHOT' if linked else 'NOT_VERIFIED'}；"
+                    f"反馈run {outcomes[2].get('github_run_id') if outcomes else 'MISSING'}、"
+                    f"账户run {r.get('github_run_id')}；"
+                    "须四组完整、无决策ID冲突、非实盘授权、同run同attempt、原文哈希重算一致及四组汇总匹配。"
+                    "此为文件完整性，不代表独立真实成交或策略盈利。")
+    if linked:
         _,_,r=ledger
         info.extend([f"- 账户市场日期 **{r.get('last_market_session')}**；捕获 {r.get('capture_time')}；纸面非券商成交。",
                  "", "| 组 | 现金 | 权益 | 持仓数 | 平仓数 | 扣费净盈亏 | 同额S0已实现超额 | mark_status |",
@@ -191,23 +236,11 @@ def generate(root:Path,*,now:str, records:list[tuple[str,Path,dict]]|None=None)-
                     summary.get("open_positions"),summary.get("closed_trades"),summary.get("net_pnl_cny"),
                     summary.get("realized_excess_s0_equal_capital_cny"),summary.get("mark_status")]
             info.append("| "+" | ".join(str(v) for v in values)+" |")
-        decision_pairs = [(arm, d) for arm, account in r.get("accounts", {}).items()
-                          for d in account.get("decisions", [])]
-        decisions = [d for _, d in decision_pairs]
-        ids = [d.get("id") for d in decisions]
-        decision_conflict = (len(ids) != len(set(ids)) or
-                             any(not key or len(key.split(":")) != 3 or
-                                 key.split(":")[1] != arm
-                                 for arm, d in decision_pairs for key in [d.get("id")]))
-        if decision_conflict:
-            info.append("- EVIDENCE_CONFLICT：账户决策ID重复、缺失或所属组不符；"
-                        "累计入场与跳过数量不得当作已验证数据。")
-        else:
-            fills = sum(d.get("status") == "PAPER_OPEN_PROXY_FILLED" for d in decisions)
-            skipped = sum(d.get("status") == "PAPER_ENTRY_SKIPPED" for d in decisions)
-            info.append(f"- 累计账户决策：纸面开盘入场 {fills}、合法跳过 {skipped}；"
-                        f"累计源事件 {r.get('source_event_count', '未知')}；"
-                        "不把再次归档或 OHLC 开盘代理算新增实际交易。")
+        fills = sum(d.get("status") == "PAPER_OPEN_PROXY_FILLED" for d in decisions)
+        skipped = sum(d.get("status") == "PAPER_ENTRY_SKIPPED" for d in decisions)
+        info.append(f"- 累计账户决策：纸面开盘入场 {fills}、合法跳过 {skipped}；"
+                    f"累计源事件 {r.get('source_event_count', '未知')}；"
+                    "不把再次归档或 OHLC 开盘代理算新增实际交易。")
         if intent:
             _, _, frozen_intent = intent
             signal_day = frozen_intent.get("signal_session")
@@ -248,36 +281,20 @@ def generate(root:Path,*,now:str, records:list[tuple[str,Path,dict]]|None=None)-
             elif not decision_conflict and len(planned) == len(set(planned)) and undecided:
                 info.append("- 生产缺口：账户市场日已达到预定执行日，但部分意向无账户决策；"
                             "须查实际行情及不可回写账本，不能倒签成交。")
+    elif ledger:
+        info.append("- NOT_VERIFIED：账户或反馈完整性未通过；不输出账户现金、权益、盈亏、持仓、成交计数及执行结论。")
+        if intent:
+            frozen_intent = intent[2]
+            planned = [f"{frozen_intent.get('signal_session')}:{arm}:{order['stock']}"
+                       for arm, policy in (frozen_intent.get("paper_policies") or {}).items()
+                       for order in (policy.get("orders") or []) if order.get("stock")]
+            if len(planned) != len(set(planned)):
+                info.append("- EVIDENCE_CONFLICT：最新冻结意向重复；不得推断本批已成交。")
     elif intent:
         info.append("- NO_PAPER_LEDGER：存在最新冻结但无连续模拟账户快照，"
                     "不得报告任何该批入场。")
-    linked = False
     if outcomes:
         _, _, outcome = outcomes
-        if ledger:
-            _, _, paper_account = ledger
-            arms = {"SHALLOW_DIP", "DEEP_DIP", "R_BOUNCE", "EARLY_ENTRY"}
-            actual_accounts = paper_account.get("accounts") or {}
-            summaries = outcome.get("paper_account_summary") or {}
-            linked = (set(actual_accounts) == arms and set(summaries) == arms
-                      and not decision_conflict
-                      and paper_account.get("trade_authorized") is False
-                      and outcome.get("trade_authorized") is False
-                      and paper_account.get("broker_orders") == []
-                      and outcome.get("broker_orders") == []
-                      and bool(outcome.get("paper_account_snapshot_sha256"))
-                      and outcome.get("paper_account_snapshot_sha256") == paper_account.get("snapshot_sha256")
-                      and outcome.get("github_run_id") == paper_account.get("github_run_id")
-                      and digest({k: v for k, v in paper_account.items() if k != "snapshot_sha256"})
-                      == paper_account.get("snapshot_sha256")
-                      and digest({k: v for k, v in outcome.items() if k != "snapshot_sha256"})
-                      == outcome.get("snapshot_sha256")
-                      and all(summaries[arm] == actual_accounts[arm].get("summary")
-                              for arm in arms))
-            info.append(f"- OHLC反馈与连续账本读回：{'MATCHED_SNAPSHOT' if linked else 'NOT_VERIFIED'}；"
-                        f"反馈run {outcome.get('github_run_id')}、账户run {paper_account.get('github_run_id')}；"
-                        "须四组完整、无决策ID冲突、非实盘授权、同run、原文哈希重算一致及四组汇总匹配。"
-                        "此为文件完整性，不代表独立真实成交或策略盈利。")
         source_errors = sorted({code for result in (outcome.get("results") or [])
                                 for policy in (result.get("policy_results") or {}).values()
                                 for code in (policy.get("errors") or {})})
@@ -301,7 +318,7 @@ def generate(root:Path,*,now:str, records:list[tuple[str,Path,dict]]|None=None)-
                 info.append("- 后续路由反馈输入：UNVERIFIED_SOURCE_SNAPSHOT；"
                             "仅有较晚运行时间不能证明消费了最新OHLC反馈，"
                             "路由需留存所用反馈快照哈希才能关闭该Gate。")
-    if ledger:
+    if ledger or outcomes or router or intent:
         info.extend(["", "**最新V5纸面交易明细（与账本及反馈同run核对）**"])
         if not linked:
             info.append("- NOT_VERIFIED：账户或反馈完整性未通过；不输出已核实逐笔成交。")
