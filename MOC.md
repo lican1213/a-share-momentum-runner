@@ -1,4 +1,8 @@
-## 2026-11-30：V5报告完整性前置门（生产修复，待同SHA验收）
+## 2026-11-30：V5报告完整性前置门（软件及生产读回PASS，通知验收OPEN）
+
+- **G0/G1 PASS（11/30 12:25）**：[PR34](https://github.com/lican1213/a-share-momentum-runner/pull/34) 最终head `ab31ef5acb10297995caf8062b1eff1930dc2cc6`，[全库CI 46353011779](https://github.com/lican1213/a-share-momentum-runner/actions/runs/46353011779) 实际399 PASS、52页Wiki PASS；squash main `f65c6d97c1958c0e96cbc80be60cfccc8c4f33d2`，[生产Wiki 46353144605](https://github.com/lican1213/a-share-momentum-runner/actions/runs/46353144605) SUCCESS，887条源记录、NATIONAL_TEAM_WIKI_INDEX_PERSISTED。两份main派生视图读回均先显示MATCHED_SNAPSHOT再输出原四组金额，账户/反馈同run46348747947；仍为37入场、30平仓、7持仓；11/27四ETF代理93.195495亿元，无历史交易改写。
+- **G2部分PASS / 通知门OPEN（11/30 12:26）**：原三时段condition_watch仍启用、计划08:30/12:30/17:30；任务prompt只追加同批完整性输出门。自然12:30计划run `08ff7948-5db0-8323-98eb-7388da9f642b` 实际12:25:21启动、12:26:02完成并生成A类资金报告，引用真实11:37补源/11:43账户和93.20亿元，明确不将重复归档计作新增成交。平台delivery_status=unknown；上一份实际送达基线未确认，未观察后续相同事件抑制或两次读取失败后的自然恢复，不宣称已送达/跨时段去重通过。保持原频率和权限，无人工测试推送。G3经济性另验。
+
 
 - PR33生产读回：官方份额备用源 [run46348104141](records/national_team_etf/2026-11-30/46348104141-a1.json) 补齐11/27的159919，四ETF [merged](records/national_team_merged/2026-11-30/46348104141-a1.json) 净份额×NAV代理93.195495亿元；发行人NAV/公司行动及真实主体身份仍待核验。11/30 07:07与11:43 [V5新账本](records/national_team_paper_accounts_v5/2026-11-30/46348747947-a1.json) 四账户内容一致，37入场/30平仓/7持仓，不以新run或哈希重复计数。 [后续路由](records/national_team_router/2026-11-30/46348690319-a1.json) 已消费07:07反馈。PR33同head [387项CI](https://github.com/lican1213/a-share-momentum-runner/actions/runs/46347960509) 与合并后 [日报重建](https://github.com/lican1213/a-share-momentum-runner/actions/runs/46348104064) 已通过。
 - 缺陷：原Wiki先渲染汇总、成交计数、冻结执行结论再校验哈希，坏账本即使显示NOT_VERIFIED仍可泄漏伪造利润。遵循Ponytail复用原四账户/同run/原文哈希/摘要/决策ID门，将其置于所有账本派生输出之前；同run还须同attempt，缺反馈/异步/缺组/非法ID一律不显示账户金额或执行结论。资金独立来源仍可显示，保留错误状态和证据链接，旧原件不改。同步两份派生视图，不改变资金门、入退场、仓位、频率、权限及历史。
