@@ -76,3 +76,31 @@ def test_undated_szse_fallback_is_never_backdated_to_exchange_daily_series(tmp_p
     assert r["observations_by_date"]=={}
     assert r["status"]=="ATTEMPTED_NO_COMPLETE_FACTOR"
     assert not r["factor_arithmetic_possible"]
+
+
+def test_nonempty_but_stale_szse_history_uses_dated_fallback(tmp_path,monkeypatch):
+    from datetime import date
+    from national_team.live_etf_sources import collect
+    import national_team.szse_json as endpoint
+    import national_team.sse_direct as official
+    recent=("2026-10-26","2026-10-27")
+    calls=[]
+    def dated(*args,**kwargs):
+        calls.append(args)
+        return {recent[0]:"20000000",recent[1]:"21000000"}
+    monkeypatch.setattr(endpoint,"fetch_one_szse_fund",dated)
+    monkeypatch.setattr(official,"fetch_sse_direct",lambda day,**kw:
+        {c:"100000000" for c in ("510300","510310","510330")} if day in recent else {})
+    class Stale:
+        def fund_scale_daily_szse(self,**kwargs):
+            return pd.DataFrame({"基金代码":["159919"],"日期":[recent[0]],"基金份额":[20000000]})
+        def fund_etf_scale_sse(self,**kwargs):
+            return pd.DataFrame(columns=["基金代码","统计日期","基金份额"])
+        def fund_etf_fund_info_em(self,**kwargs):
+            return pd.DataFrame({"净值日期":list(recent),"单位净值":[4,4]})
+    _,r=collect(Stale(),date(2026,10,28),"909002","1",tmp_path)
+    assert len(calls)==1
+    assert r["observations_by_date"][recent[0]]["159919"]["shares_source"]=="SZSE"
+    assert r["observations_by_date"][recent[1]]["159919"]["shares"]=="21000000"
+    assert r["SZSE_DATED_JSON"]["missing_recent_before_fallback"]==[recent[1]]
+    assert r["SZSE_DATED_JSON"]["latest_dated_day"]==recent[1]
