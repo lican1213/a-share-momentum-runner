@@ -125,6 +125,15 @@ def generate(root:Path,*,now:str, records:list[tuple[str,Path,dict]]|None=None)-
                 f"- 最近完整5日资金强度：**{(fact.get('five_day') or {}).get('net_creation_pct_initial_aum')}**；"
                 "基金NAV尚需发行人原件复核、份额拆并需独立验证；极值应标异常而非直接买点。"
             ])
+    merged_latest=last_for(records,"national_team_merged")
+    if merged_latest:
+        _,mp,m=merged_latest
+        partial=(m.get("funding_event") or {}).get("partial_funding") or {}
+        if partial:
+            info.append(f"- 最新部分资金：[原件]({relative_link(mp,briefing.parent)})；"
+                        f"交易日区间 {partial.get('period')}；覆盖 {partial.get('fund_count_coverage')}；"
+                        f"净份额×NAV代理 {partial.get('net_creation_proxy_cny')} 元；"
+                        "不得补成四只完整资金或归因于汇金。")
     info.append(bullet("最近真实指数权重代理股票观察名单",watch))
     if watch is not None:
         _,path,r=watch
@@ -154,6 +163,12 @@ def generate(root:Path,*,now:str, records:list[tuple[str,Path,dict]]|None=None)-
         info.append(f"- 资金观察交易日 {r.get('signal_session')}；路由 {r.get('status')}；"
                     f"资金模式 {f.get('funding_basis','SHARE_PROXY_LEGACY')}；"
                     f"同额成熟10日独立簇 {fb.get('paired_10d_events')}/8；默认组 {r.get('selected_policy')}。")
+        info.append(f"- 路由首次观察 {r.get('observed_at')}；单日/五日研究代理 "
+                    f"{f.get('net_creation_1d_cny_proxy')}/{f.get('net_creation_5d_cny_proxy')} 元；"
+                    f"指数五日收益 {f.get('index_ret5')}；此口径与交易所完整份额/NAV分别展示。")
+        policy=r.get("policy_overlay") or {}
+        info.append(f"- 政策—资金共振：{policy.get('status')}；来源健康 {policy.get('source_health')}；"
+                    f"匹配事件 {policy.get('matched_funding_event_ids')}。")
         cohort = fb.get("exp0017_cohort") or {}
         early = (cohort.get("EARLY_ENTRY") or {}).get("10") or {}
         chase = (cohort.get("R_BOUNCE") or {}).get("10") or {}
@@ -236,6 +251,7 @@ def generate(root:Path,*,now:str, records:list[tuple[str,Path,dict]]|None=None)-
     elif intent:
         info.append("- NO_PAPER_LEDGER：存在最新冻结但无连续模拟账户快照，"
                     "不得报告任何该批入场。")
+    linked = False
     if outcomes:
         _, _, outcome = outcomes
         if ledger:
@@ -285,6 +301,34 @@ def generate(root:Path,*,now:str, records:list[tuple[str,Path,dict]]|None=None)-
                 info.append("- 后续路由反馈输入：UNVERIFIED_SOURCE_SNAPSHOT；"
                             "仅有较晚运行时间不能证明消费了最新OHLC反馈，"
                             "路由需留存所用反馈快照哈希才能关闭该Gate。")
+    if ledger:
+        info.extend(["", "**最新V5纸面交易明细（与账本及反馈同run核对）**"])
+        if not linked:
+            info.append("- NOT_VERIFIED：账户或反馈完整性未通过；不输出已核实逐笔成交。")
+        else:
+            account_record=ledger[2]
+            market=account_record.get("last_market_session")
+            info.append(f"- 市场日 {market}；原始账本SHA256 {account_record.get('snapshot_sha256')}。"
+                        "事件按原始ID去重，重新归档不是新增交易。")
+            for arm,account in account_record["accounts"].items():
+                for p in account.get("positions", []):
+                    info.append(f"- {arm} 持仓 {p.get('stock')} {p.get('shares')}股，"
+                                f"入场 {p.get('entry_session')} @{p.get('entry_open_raw')}，"
+                                f"估值 {p.get('last_mark_session')} @{p.get('last_mark_close')}；ID {p.get('id')}。")
+                for t in account.get("closed_trades", []):
+                    if market and t.get("exit_session")==market:
+                        info.append(f"- {arm} 本市场日平仓 {t.get('stock')} "
+                                    f"{t.get('entry_open_raw')}→{t.get('exit_price_raw')}，"
+                                    f"净盈亏 {t.get('net_pnl_cny')} 元，"
+                                    f"同额S0超额 {t.get('excess_s0_equal_capital_cny')} 元，"
+                                    f"{t.get('exit_reason')}；ID {t.get('id')}。")
+            info.append("- 以上均为日线纸面价格情景，不是券商成交；日内触价与基准收盘未必同刻。")
+        # The old daily generator requires retired V1/V2 companion records.
+        # Derive the active daily view from exactly the same V5 evidence as the briefing.
+        daily=wiki/"compiled"/"national_team_daily.md"
+        daily.write_text(marker("NT-COMPILED-DAILY","compiled","国家队相关ETF资金与V5模拟盘观察简报")
+                         +"\n".join(info)+"\n\n旧V1/V2日报仅见 [历史归档](../../records/national_team_daily/)；"
+                         "当前视图不代表通知已发送，须另与上次已发送事件比较。\n",encoding="utf-8")
     info.extend(["","**历史归档（不作为当前新信号）：**"])
     info.append(bullet("最近四ETF独立V2前瞻选股",v2))
     if v2 is not None:
