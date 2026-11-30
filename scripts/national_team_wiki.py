@@ -190,10 +190,10 @@ def generate(root:Path,*,now:str, records:list[tuple[str,Path,dict]]|None=None)-
                           for d in account.get("decisions", [])]
         decisions = [d for _, d in decision_pairs]
         ids = [d.get("id") for d in decisions]
-        decision_conflict = (len(ids) != len(set(ids)) or
-                             any(not isinstance(key, str) or len(key.split(":")) != 3 or
+        decision_conflict = (any(not isinstance(key, str) or len(key.split(":")) != 3 or
                                  key.split(":")[1] != arm
-                                 for arm, d in decision_pairs for key in [d.get("id")]))
+                                 for arm, d in decision_pairs for key in [d.get("id")])
+                             or len(ids) != len(set(ids)))
         if decision_conflict:
             info.append("- EVIDENCE_CONFLICT：账户决策ID重复、缺失或所属组不符；"
                         "累计入场与跳过数量不得当作已验证数据。")
