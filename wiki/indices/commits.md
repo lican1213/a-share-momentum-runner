@@ -12,6 +12,8 @@ This file lists **every commit available in this checkout**, not merely curated 
 
 | Date | Commit | Author | Change |
 | --- | --- | --- | --- |
+| 2026-11-30 | [881f725730](https://github.com/lican1213/a-share-momentum-runner/commit/881f7257306c7f99efa12d36deb4a27bc5d8eeaa) | github-actions[bot] | data: archive actual ETF provider attempt 46348104141 [skip ci] |
+| 2026-11-30 | [045bbe9a50](https://github.com/lican1213/a-share-momentum-runner/commit/045bbe9a502ddfd3c2871c63ff6812dcc8f57a87) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-11-30 | [948dec26de](https://github.com/lican1213/a-share-momentum-runner/commit/948dec26dee9e2c8f23f54eae892a2159689ca11) | Can Li | Fix V5 daily report readback and dated SZSE fallback |
 | 2026-11-30 | [fcf43f527e](https://github.com/lican1213/a-share-momentum-runner/commit/fcf43f527ece9370f3a2cddef00b047aee647ec9) | Can Li | docs: record report readback incident, scoped source fallback and open gates |
 | 2026-11-30 | [231e4a13c0](https://github.com/lican1213/a-share-momentum-runner/commit/231e4a13c06aafae604a2ab0a55f2836d9c1a92f) | Can Li | test: partial historical SZSE response triggers dated fallback without backdating |
