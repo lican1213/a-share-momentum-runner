@@ -102,7 +102,7 @@ def generate(root:Path,*,now:str, records:list[tuple[str,Path,dict]]|None=None)-
         "[根MOC](../../MOC.md) · [国家队所有实跑记录](../indices/national-team.md) · "
         "[模型演进](../models/registry.md) · [红队审计](../audits/AUD-2026-10-28-e2e-release-gate.md)",
         "",
-        "**主线：中央汇金等法定主体披露（低频） × 固定四沪深300ETF资金份额（高频） → 指数/PCF对应股票 → S0 ETF基准 vs S1/S2选股组合。**",
+        "**主线：法定主体低频披露与四沪深300ETF高频资金代理分开 → V3资金观察 → V5四组纸面账户与同额510300对照；旧S1/S2仅历史。**",
         "",
     ]
     def bullet(label,entry):
@@ -112,7 +112,7 @@ def generate(root:Path,*,now:str, records:list[tuple[str,Path,dict]]|None=None)-
                 f"状态 `{recorded_status(r)}`；"
                 f"日期 {r.get('funding_date') or r.get('asof_requested') or r.get('asof') or path.parent.name}。")
     info.append(bullet("最新ETF源采集尝试",attempt))
-    info.append(bullet("最近可完整核验四ETF份额/NAV的历史记录",full))
+    info.append(bullet("最近完整四ETF份额/NAV研究归档",full))
     if full is not None:
         _,path,r=full
         ev=r.get("funding_event") or {}
