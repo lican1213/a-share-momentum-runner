@@ -1,3 +1,10 @@
+## 2026-11-30：当前日报读回断链与159919部分历史兜底（待验收修复）
+
+- 实证：11/30 07:07 [V5账户](records/national_team_paper_accounts_v5/2026-11-30/46321493126-a1.json)与[同run反馈](records/national_team_left_outcomes_v5/2026-11-30/46321493126-a1.json)均存在；市场日11/27，37笔累计入场、30平仓、7持仓。11/30早间报告未读回；任务仍启用、08:30/12:30/17:30不变。原 `national_team_daily.md` 停在11/02，legacy compiler要求已退役V1/V2同run伴随记录，这是可复现的日报源陈旧问题；不能断言它是早间连接器未读回的唯一原因。
+- 最小修复：复用 [现有Wiki生成器](scripts/national_team_wiki.py) 输出同源V5当前日报，旧 [日报编译器](national_team/daily_report.py) 在V5上线后不再覆盖或阻断新视图；保留全部旧records。带明确资金日期、3/4与完整研究代理、当前持仓/平仓ID、同run哈希校验、路由及政策状态。当前日报不是已发送通知回执；Agent按上次可证实发送事件去重，未读回不等于无更新。参考 [Alertmanager](https://github.com/prometheus/alertmanager) 事件身份/去重及 [Ponytail](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md) 最小完整改动，无新cron、依赖或通知服务。
+- [11/28采集](records/national_team_etf/2026-11-28/46048270294-a1.json)：SZSE_DAILY ConnectionReset，原有dated JSON仅到11/26；11/27缺159919，3只沪市ETF实际净份额×NAV代理82.93亿元，不冒充4/4。源码另有非空但陈旧历史不触发dated fallback的缺口；仅复用原官方fallback在最新两个实际沪市有份额日缺159919时触发，保留原primary数据、记录冲突和实际首次捕获时间；不造日期/净值/份额，不能保证上游数据已发布。 [源代码](national_team/live_etf_sources.py)、[反例测试](tests/test_national_team_exchange_sources.py)、[日报回归](tests/test_wiki_national_team_sync.py)。
+- [旧研究失败run45736421959](https://github.com/lican1213/a-share-momentum-runner/actions/runs/45736421959) 为test_prefix_and_future_spike将未来收益字段混入决策等式，PR31最终head [run45736547378](https://github.com/lican1213/a-share-momentum-runner/actions/runs/45736547378) 已成功，当前测试分离未来收益与决策字段；不重新修旧问题。资金择时经济性仍未验证，保留原四组、阈值、历史、调度和无交易授权。新PR同SHA CI、合并后当前日报/真实官方数据读回及自然三时段交付仍须分门验收。
+
 ## 2026-11-26：EXP-0018 资金识别与可交易时点（优先于选股）
 
 - 用户投资假设为“跟随国家队相关资金承接、撤退前离场”，非选股政策竞赛。已查看历史5日方向31/59=52.54%、最新26笔V5平仓12笔盈利、ETF择时4窗均负；不能认定高胜率。三问：更早信息是否提高费后收益、是否避损、错误提前进退是否增加。主体身份低频官方披露与高频申赎代理分开，不把基金总份额归因于汇金。
