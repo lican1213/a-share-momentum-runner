@@ -1,5 +1,7 @@
 """LLM Wiki must prioritize actual national-team run facts over legacy momentum."""
 import json
+import copy
+import pytest
 from pathlib import Path
 from scripts.national_team_wiki import enumerate_records,generate
 from national_team.left_entry_v4 import digest
@@ -13,6 +15,20 @@ def save(root,folder,name,data):
 def seal(obj):
     obj['snapshot_sha256'] = digest({k: v for k, v in obj.items() if k != 'snapshot_sha256'})
     return obj
+
+def save_verified_pair(root, name, ledger):
+    arms = ("SHALLOW_DIP", "DEEP_DIP", "R_BOUNCE", "EARLY_ENTRY")
+    for arm in arms:
+        ledger["accounts"].setdefault(arm, {"decisions": []}).setdefault("summary", {})
+    ledger.update(github_run_id=name.split("-")[0], trade_authorized=False, broker_orders=[])
+    seal(ledger)
+    path = save(root, "national_team_paper_accounts_v5", name, ledger)
+    save(root, "national_team_left_outcomes_v5", name, seal({
+        "github_run_id": ledger["github_run_id"], "trade_authorized": False, "broker_orders": [],
+        "paper_account_snapshot_sha256": ledger["snapshot_sha256"],
+        "paper_account_summary": {arm: ledger["accounts"][arm]["summary"] for arm in arms},
+    }))
+    return path
 
 def test_latest_failed_run_and_latest_complete_research_are_distinct(tmp_path):
     (tmp_path/"wiki"/"indices").mkdir(parents=True)
@@ -72,7 +88,7 @@ def test_v5_briefing_reports_pending_intents_without_false_fills(tmp_path):
         "measurement": {"next_session": "2026-11-20"},
         "paper_policies": {arm: {"orders": [{"stock": "600000"}, {"stock": "600001"}]}
                            for arm in ("SHALLOW_DIP", "DEEP_DIP", "R_BOUNCE", "EARLY_ENTRY")}})
-    save(tmp_path, "national_team_paper_accounts_v5", "903-a1.json", {
+    save_verified_pair(tmp_path, "903-a1.json", {
         "last_market_session": "2026-11-19", "source_event_count": 8,
         "accounts": {"SHALLOW_DIP": {"decisions": [
             {"id": "2026-11-18:SHALLOW_DIP:600003", "status": "PAPER_OPEN_PROXY_FILLED"},
@@ -92,7 +108,7 @@ def test_v5_briefing_reports_pending_intents_without_false_fills(tmp_path):
     path = tmp_path / "records/national_team_paper_accounts_v5/2026-10-28/903-a1.json"
     obj = json.loads(path.read_text())
     obj["last_market_session"] = "2026-11-20"
-    path.write_text(json.dumps(obj))
+    save_verified_pair(tmp_path, "903-a1.json", obj)
     generate(tmp_path, now="2026-11-20")
     later = (tmp_path / "wiki/compiled/briefing.md").read_text()
     assert "8条意向，已纸面入场 0、按规则跳过 0、迟到不补单 0、无账户决策 8" in later
@@ -145,7 +161,7 @@ def test_v5_stale_ledger_at_future_due_and_overdue_dates(tmp_path):
     save(tmp_path, "national_team_left_entry_v5", "101-a1.json", {
         "signal_session": "2026-11-20", "measurement": {"next_session": "2026-11-23"},
         "paper_policies": {"SHALLOW_DIP": {"orders": [{"stock": "600958"}]}}})
-    paper = save(tmp_path, "national_team_paper_accounts_v5", "102-a1.json", {
+    paper = save_verified_pair(tmp_path, "102-a1.json", {
         "last_market_session": "2026-11-20",
         "accounts": {"SHALLOW_DIP": {"summary": {}, "decisions": []}}})
     generate(tmp_path, now="2026-11-22")
@@ -162,7 +178,7 @@ def test_v5_stale_ledger_at_future_due_and_overdue_dates(tmp_path):
     ledger["accounts"]["SHALLOW_DIP"]["decisions"] = [{
         "id": "2026-11-20:SHALLOW_DIP:600958",
         "status": "LATE_INTENT_NO_BACKFILL"}]
-    paper.write_text(json.dumps(ledger))
+    save_verified_pair(tmp_path, "102-a1.json", ledger)
     generate(tmp_path, now="2026-11-24")
     assert "迟到不补单 1、无账户决策 0" in (tmp_path/"wiki/compiled/briefing.md").read_text()
 
@@ -272,3 +288,59 @@ def test_current_daily_uses_real_v5_not_retired_companions(tmp_path, monkeypatch
     revised=daily.read_text(encoding="utf-8")
     assert "NOT_VERIFIED" in revised
     assert "R_BOUNCE 持仓" not in revised
+
+
+@pytest.mark.parametrize("attack", [
+    "profit", "cash", "equity", "count", "position", "decision",
+    "missing_feedback", "wrong_attempt", "missing_arm_resealed",
+    "summary_mismatch_resealed", "duplicate_decision_resealed", "invalid_id_type",
+])
+def test_untrusted_account_never_leaks_any_amount_or_execution_claim(tmp_path, attack):
+    root = Path(__file__).resolve().parents[1]
+    run = "46321493126-a1.json"
+    day = "2026-11-30"
+    ledger = json.loads((root/"records/national_team_paper_accounts_v5"/day/run).read_text())
+    outcome = json.loads((root/"records/national_team_left_outcomes_v5"/day/run).read_text())
+    freeze = json.loads((root/"records/national_team_left_entry_v5"/"2026-11-27"/"45877116883-a1.json").read_text())
+    save(tmp_path, "national_team_left_entry_v5", "45877116883-a1.json", freeze)
+    merged = {"funding_event": {"four_etf_factor": {"trade_date": "2026-11-26",
+        "daily_net_creation_proxy_cny": "2811410640", "five_day": {}}}}
+    save(tmp_path, "national_team_merged", "1-a1.json", merged)
+    account = ledger["accounts"]["R_BOUNCE"]
+    if attack in ("profit", "cash", "equity", "count"):
+        key = {"profit": "net_pnl_cny", "cash": "cash_cny",
+               "equity": "equity_after_estimated_exit_cost_cny", "count": "closed_trades"}[attack]
+        account["summary"][key] = "999999.99"
+    elif attack == "position":
+        account["positions"][0]["shares"] = 999
+    elif attack == "decision":
+        account["decisions"][0]["status"] = "PAPER_OPEN_PROXY_FILLED"
+        account["decisions"][0]["id"] = "2026-11-26:R_BOUNCE:999999"
+    elif attack == "invalid_id_type":
+        account["decisions"][0]["id"] = []
+    elif attack == "missing_arm_resealed":
+        del ledger["accounts"]["EARLY_ENTRY"]
+        del outcome["paper_account_summary"]["EARLY_ENTRY"]
+    elif attack == "summary_mismatch_resealed":
+        account["summary"]["cash_cny"] = "999999.99"
+    elif attack == "duplicate_decision_resealed":
+        account["decisions"].append(copy.deepcopy(account["decisions"][0]))
+    if attack.endswith("_resealed"):
+        seal(ledger)
+        outcome["paper_account_snapshot_sha256"] = ledger["snapshot_sha256"]
+        seal(outcome)
+    path = save(tmp_path, "national_team_paper_accounts_v5", run, ledger)
+    if attack != "missing_feedback":
+        save(tmp_path, "national_team_left_outcomes_v5",
+             run.replace("-a1", "-a2") if attack == "wrong_attempt" else run, outcome)
+    original = path.read_bytes()
+    generate(tmp_path, now=day)
+    for name in ("briefing.md", "national_team_daily.md"):
+        view = (tmp_path/"wiki/compiled"/name).read_text()
+        assert "NOT_VERIFIED" in view
+        assert "MATCHED_SNAPSHOT" not in view
+        for forbidden in ("| R_BOUNCE |", "| SHALLOW_DIP |", "999999.99", "310.46",
+                          "累计账户决策：", "已纸面入场 ", "本市场日平仓 ", "R_BOUNCE 持仓 "):
+            assert forbidden not in view
+        assert "2811410640" in view
+    assert path.read_bytes() == original
