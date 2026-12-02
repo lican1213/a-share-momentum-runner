@@ -1,0 +1,37 @@
+{
+  "status": "SSE_PCF_FETCHED_BUT_NOT_VERIFIED",
+  "run_id": "46942125813",
+  "attempt": "1",
+  "captured_at": "2026-12-03T02:40:30.672381+08:00",
+  "exchange_url": "https://www.sse.com.cn/disclosure/fund/etflist/",
+  "sources": {
+    "510300": {
+      "status": "NO_DATED_OFFICIAL_PCF_IN_HTTP_RESPONSE",
+      "code": "510300",
+      "first_observed_at": "2026-12-03T02:40:31.942787+08:00",
+      "http_response_sha256": "cf6371a2491d02ff146add9277dbe0efd956af615412a98e05e531c457d226c2"
+    },
+    "510310": {
+      "status": "NO_DATED_OFFICIAL_PCF_IN_HTTP_RESPONSE",
+      "code": "510310",
+      "first_observed_at": "2026-12-03T02:40:33.158656+08:00",
+      "http_response_sha256": "cf6371a2491d02ff146add9277dbe0efd956af615412a98e05e531c457d226c2"
+    },
+    "510330": {
+      "status": "NO_DATED_OFFICIAL_PCF_IN_HTTP_RESPONSE",
+      "code": "510330",
+      "first_observed_at": "2026-12-03T02:40:34.102935+08:00",
+      "http_response_sha256": "cf6371a2491d02ff146add9277dbe0efd956af615412a98e05e531c457d226c2"
+    },
+    "510330_ISSUER": {
+      "status": "NO_DATED_OFFICIAL_PCF_IN_HTTP_RESPONSE",
+      "code": "510330",
+      "first_observed_at": "2026-12-03T02:40:35.283470+08:00",
+      "issuer_original": true,
+      "http_response_sha256": "8950ba49a38de62107141b2e669fb492d531b4c1a0e361c5afd41fc9aec801b3"
+    }
+  },
+  "errors": [],
+  "source_kind": "ORIGINAL_EXCHANGE_HTTP_PCF_NOT_INDEX_WEIGHTS",
+  "usable_pcf_count": 0
+}
