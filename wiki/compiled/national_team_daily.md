@@ -2,7 +2,7 @@
 id: NT-COMPILED-DAILY
 type: compiled
 status: maintained
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 # 国家队相关ETF资金与V5模拟盘观察简报
 

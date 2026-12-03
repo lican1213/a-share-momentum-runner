@@ -2,7 +2,7 @@
 id: COMPILED-BRIEFING
 type: overview
 status: maintained
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 # 国家队资金→成分股研究 Agent 最新证据简报
 
