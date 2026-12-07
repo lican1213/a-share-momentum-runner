@@ -2,7 +2,7 @@
 id: GENERATED-NATIONAL-TEAM
 type: log
 status: maintained
-updated: 2026-12-05
+updated: 2026-12-07
 ---
 # 国家队四ETF与股票追踪实际运行索引
 

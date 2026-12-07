@@ -2,7 +2,7 @@
 id: GENERATED-COMMITS
 type: log
 status: maintained
-updated: 2026-12-05
+updated: 2026-12-07
 ---
 # 全部Git提交历史（自动索引）
 
@@ -12,6 +12,10 @@ This file lists **every commit available in this checkout**, not merely curated 
 
 | Date | Commit | Author | Change |
 | --- | --- | --- | --- |
+| 2026-12-07 | [872b0454e7](https://github.com/lican1213/a-share-momentum-runner/commit/872b0454e75700ffbdaa40674611804129062ceb) | Can Li | Fix V5 event evidence readback and missed prospective notifications |
+| 2026-12-07 | [acb7ca8d22](https://github.com/lican1213/a-share-momentum-runner/commit/acb7ca8d227e9cda4754df5e83bfeebe0a14063d) | Can Li | Test Dec 5 missed freeze, repeated IDs, corrupt plans and independent account gate |
+| 2026-12-07 | [42e2a85716](https://github.com/lican1213/a-share-momentum-runner/commit/42e2a85716c8c6b991c6c0bebecacc5f28f7b6c8) | Can Li | Expose stable prospective and verified account event IDs before long daily evidence |
+| 2026-12-04 | [4a8db371ab](https://github.com/lican1213/a-share-momentum-runner/commit/4a8db371ab8d71970fb6466029e8730b61c2cc5d) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-12-04 | [e2a6348131](https://github.com/lican1213/a-share-momentum-runner/commit/e2a6348131cfc71fc49fe2ad4c46b20d103c1890) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-12-04 | [6717908cae](https://github.com/lican1213/a-share-momentum-runner/commit/6717908caea849fd8daefc74badd011e6f0a1a52) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 47408332879 [skip ci] |
 | 2026-12-04 | [63fb8c5b99](https://github.com/lican1213/a-share-momentum-runner/commit/63fb8c5b99c2c48f441a8734dc8f24243946c40f) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
