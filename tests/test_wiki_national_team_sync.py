@@ -344,3 +344,95 @@ def test_untrusted_account_never_leaks_any_amount_or_execution_claim(tmp_path, a
             assert forbidden not in view
         assert "2811410640" in view
     assert path.read_bytes() == original
+
+
+# Real missed event on Dec 7: independently archived eight prospective
+# orders must be readable even if an unrelated account cannot be verified.
+DEC05_FREEZE = "records/national_team_left_entry_v5/2026-12-05/47384908412-a1.json"
+
+
+def real_dec05_freeze():
+    root = Path(__file__).resolve().parents[1]
+    return json.loads((root / DEC05_FREEZE).read_text(encoding="utf-8"))
+
+
+def test_real_dec05_missed_freeze_without_account(tmp_path):
+    f = real_dec05_freeze()
+    p = save(tmp_path, "national_team_left_entry_v5", "47384908412-a1.json", f)
+    original = p.read_bytes()
+    generate(tmp_path, now="2026-12-07")
+    for name in ("briefing.md", "national_team_daily.md"):
+        view = (tmp_path / "wiki/compiled" / name).read_text()
+        assert "VERIFIED_FREEZE_INTENT 2026-12-04" in view
+        assert "拟执行 2026-12-07" in view
+        assert "2026-12-04:SHALLOW_DIP:601658" in view
+        assert "2026-12-04:EARLY_ENTRY:300498" in view
+        assert "拟700股，冻结参考收盘价5.89元（不是成交价）" in view
+        assert view.count("（不是成交价）") == 8
+        assert "账户入退场ID未过同批完整性门" in view
+        assert "已纸面入场 " not in view
+        assert "OPEN_ID：" not in view and "CLOSE_ID：" not in view
+    assert p.read_bytes() == original
+
+
+@pytest.mark.parametrize("attack", ["tamper", "duplicate", "after_open", "broker", "future"])
+def test_freeze_evidence_rejects_bad_payloads(tmp_path, attack):
+    f = real_dec05_freeze()
+    order = f["paper_policies"]["SHALLOW_DIP"]["orders"][0]
+    if attack == "tamper":
+        order["last_close"] = "9999"
+    elif attack == "duplicate":
+        f["paper_policies"]["SHALLOW_DIP"]["orders"].append(copy.deepcopy(order))
+    elif attack == "after_open":
+        f["freeze_time"] = "2026-12-07T09:30:00+08:00"
+    elif attack == "broker":
+        f["trade_authorized"] = True
+    elif attack == "future":
+        f["freeze_time"] = "2026-12-08T01:00:00+08:00"
+    if attack != "tamper":
+        f["freeze_payload_sha256"] = digest({k: v for k, v in f.items() if k != "freeze_payload_sha256"})
+    save(tmp_path, "national_team_left_entry_v5", "47384908412-a1.json", f)
+    generate(tmp_path, now="2026-12-07")
+    view = (tmp_path / "wiki/compiled/briefing.md").read_text()
+    assert "FREEZE_EVIDENCE_UNVERIFIED" in view
+    assert "VERIFIED_FREEZE_INTENT " not in view
+    assert "（不是成交价）" not in view
+
+
+def test_freeze_event_dedup_and_conflict(tmp_path):
+    f = real_dec05_freeze()
+    save(tmp_path, "national_team_left_entry_v5", "47384908412-a1.json", f)
+    p = save(tmp_path, "national_team_left_entry_v5", "99999999999-a1.json", f)
+    generate(tmp_path, now="2026-12-07")
+    view = (tmp_path / "wiki/compiled/briefing.md").read_text()
+    assert view.count("VERIFIED_FREEZE_INTENT 2026-12-04") == 1
+    assert view.count("（不是成交价）") == 8
+    f["paper_policies"]["SHALLOW_DIP"]["orders"][0]["shares_indicative"] += 100
+    f["freeze_payload_sha256"] = digest({k: v for k, v in f.items() if k != "freeze_payload_sha256"})
+    p.write_text(json.dumps(f), encoding="utf-8")
+    generate(tmp_path, now="2026-12-07")
+    view = (tmp_path / "wiki/compiled/briefing.md").read_text()
+    assert "FREEZE_EVIDENCE_CONFLICT 2026-12-04" in view
+    assert "VERIFIED_FREEZE_INTENT 2026-12-04" not in view
+    assert "（不是成交价）" not in view
+
+
+def test_verified_account_event_ids_and_no_leak_on_bad_pair(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    run = "47408332879-a1.json"
+    for folder in ("national_team_paper_accounts_v5", "national_team_left_outcomes_v5"):
+        save(tmp_path, folder, run,
+             json.loads((root / "records" / folder / "2026-12-05" / run).read_text()))
+    save(tmp_path, "national_team_left_entry_v5", "47384908412-a1.json", real_dec05_freeze())
+    generate(tmp_path, now="2026-12-07")
+    view = (tmp_path / "wiki/compiled/briefing.md").read_text()
+    assert "MATCHED_SNAPSHOT" in view
+    assert "OPEN_ID：" in view and "CLOSE_ID：" in view
+    assert "2026-11-02:SHALLOW_DIP:002648" in view
+    p = tmp_path / "records/national_team_left_outcomes_v5/2026-10-28" / run
+    p.unlink()
+    generate(tmp_path, now="2026-12-07")
+    view = (tmp_path / "wiki/compiled/briefing.md").read_text()
+    assert "VERIFIED_FREEZE_INTENT 2026-12-04" in view
+    assert "OPEN_ID：" not in view and "CLOSE_ID：" not in view
+    assert "已纸面入场 " not in view
