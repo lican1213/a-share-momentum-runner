@@ -7,7 +7,8 @@ completed four-ETF research factor and the latest usable watchlist.
 from __future__ import annotations
 import json,os
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime,date,timezone,timedelta
+from decimal import Decimal
 from national_team.left_entry_v4 import digest
 
 CATEGORIES={
@@ -56,6 +57,107 @@ def recorded_status(record:dict)->str:
     # Missing status is not a failed source verification or a completed business gate.
     return str(record.get("status") or
                (record.get("funding_event") or {}).get("status") or "NO_STATUS_FIELD")
+
+def verified_freeze_intent(record: dict, now: str):
+    """Compact prospective intent evidence, independent of the execution ledger.
+
+    A valid archived payload is not a fill, a new notification, or a new
+    trading rule. Stable IDs use signal date, arm and stock, not run/hash.
+    """
+    try:
+        if (record.get("trade_authorized") is not False
+                or record.get("broker_orders") != []
+                or (record.get("admission") or {}).get("pilot_admitted") is not True
+                or not record.get("freeze_payload_sha256")
+                or digest({k: v for k, v in record.items() if k != "freeze_payload_sha256"})
+                != record["freeze_payload_sha256"]):
+            return None
+        signal = record["signal_session"]
+        next_day = record["measurement"]["next_session"]
+        captured = datetime.fromisoformat(record["freeze_time"])
+        if captured.tzinfo is None:
+            return None
+        local = captured.astimezone(timezone(timedelta(hours=8)))
+        if (date.fromisoformat(signal).isoformat() != signal
+                or date.fromisoformat(next_day).isoformat() != next_day
+                or signal > local.date().isoformat()
+                or local.date().isoformat() > now[:10]
+                or next_day <= signal
+                or local >= datetime.fromisoformat(next_day + "T09:30:00+08:00")):
+            return None
+        arms = {"SHALLOW_DIP", "DEEP_DIP", "R_BOUNCE", "EARLY_ENTRY"}
+        policies = record["paper_policies"]
+        if not isinstance(policies, dict) or not policies or set(policies) - arms:
+            return None
+        orders = {}
+        for arm, policy in policies.items():
+            for order in policy["orders"]:
+                stock = order["stock"]
+                shares = order["shares_indicative"]
+                close = Decimal(str(order["last_close"]))
+                if (not isinstance(stock, str) or len(stock) != 6
+                        or not stock.isascii() or not stock.isdigit()
+                        or type(shares) is not int or shares <= 0
+                        or not close.is_finite() or close <= 0
+                        or order.get("intended_session") != next_day
+                        or order.get("state") != "WAIT_FUTURE_OPEN_FOR_PAPER_FILL"
+                        or order.get("fill") is not None
+                        or order.get("paper_position") != 0):
+                    return None
+                key = f"{signal}:{arm}:{stock}"
+                if key in orders:
+                    return None
+                orders[key] = (shares, str(close))
+        return signal, next_day, captured, orders
+    except (KeyError, TypeError, ValueError, AttributeError, ArithmeticError):
+        return None
+
+
+def freeze_notification_lines(records, reference_dir, now):
+    # All dated freezes, not just the most recently regenerated archive.
+    # A repeated stable ID is not a fresh event. Conflicting same-day
+    # payloads are surfaced for original-record review, never unioned.
+    by_day = {}
+    conflicts = set()
+    unverified = []
+    for folder, path, record in records:
+        if folder != "national_team_left_entry_v5":
+            continue
+        fact = verified_freeze_intent(record, now)
+        if fact is None:
+            unverified.append(relative_link(path, reference_dir))
+            continue
+        signal, next_day, captured, orders = fact
+        previous = by_day.get(signal)
+        if previous is not None:
+            if (next_day, orders) != (previous[0][1], previous[0][3]):
+                conflicts.add(signal)
+            elif captured < previous[0][2]:
+                by_day[signal] = (fact, path)
+        else:
+            by_day[signal] = (fact, path)
+    lines = ["**通知取证入口：原始业务ID（不是已通知回执）**",
+             "- 独立冻结意向仅证明纸面计划，不是账户执行；比较原始业务ID后才判断是否为新B类事件。"]
+    for signal in sorted(by_day, reverse=True):
+        (day, next_day, captured, orders), path = by_day[signal]
+        source = relative_link(path, reference_dir)
+        if signal in conflicts:
+            lines.append(f"- FREEZE_EVIDENCE_CONFLICT {signal}：[原件]({source})；不得合并不同意向。")
+            continue
+        ids = ", ".join(sorted(orders)) or "无纸面意向"
+        lines.append(f"- VERIFIED_FREEZE_INTENT {day}；首次归档 {captured.isoformat()}；拟执行 {next_day}；"
+                     f"ID {ids}；[原件]({source})。")
+        if signal == max(by_day):
+            for key, (shares, close) in sorted(orders.items()):
+                lines.append(f"  - {key}：拟{shares}股，冻结参考收盘价{close}元（不是成交价）。")
+    if unverified:
+        lines.append("- FREEZE_EVIDENCE_UNVERIFIED："
+                     + "；".join(f"[待核原件]({p})" for p in unverified)
+                     + "；不能推断该批无新事件。")
+    if not by_day and not unverified:
+        lines.append("- 无可读取冻结原件；不能仅据此判断无更新。")
+    return lines
+
 
 def generate(root:Path,*,now:str, records:list[tuple[str,Path,dict]]|None=None)->dict:
     if records is None:records=enumerate_records(root)
@@ -225,6 +327,23 @@ def generate(root:Path,*,now:str, records:list[tuple[str,Path,dict]]|None=None)-
                     f"账户run {r.get('github_run_id')}；"
                     "须四组完整、无决策ID冲突、非实盘授权、同run同attempt、原文哈希重算一致及四组汇总匹配。"
                     "此为文件完整性，不代表独立真实成交或策略盈利。")
+    # Put the event index before the long historical and engineering view.
+    event_lines = freeze_notification_lines(records, briefing.parent, now)
+    if linked:
+        for arm, account in ledger[2]["accounts"].items():
+            opened = sorted(d["id"] for d in account.get("decisions", [])
+                            if d.get("status") == "PAPER_OPEN_PROXY_FILLED")
+            closed = [t.get("id") for t in account.get("closed_trades", [])]
+            if (any(not isinstance(key, str) or len(key.split(":")) != 3
+                    or key.split(":")[1] != arm for key in closed)
+                    or len(closed) != len(set(closed))):
+                event_lines.append(f"- CLOSE_ID_UNVERIFIED {arm}；须核对原始账本。")
+            else:
+                event_lines.append(f"- {arm} OPEN_ID：{', '.join(opened) or '无'}；"
+                                   f"CLOSE_ID：{', '.join(sorted(closed)) or '无'}。")
+    else:
+        event_lines.append("- 账户入退场ID未过同批完整性门；不输出账户事件或金额。")
+    info[5:5] = event_lines + [""]
     if linked:
         _,_,r=ledger
         info.extend([f"- 账户市场日期 **{r.get('last_market_session')}**；捕获 {r.get('capture_time')}；纸面非券商成交。",
