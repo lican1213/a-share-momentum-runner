@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "experiment_id": "EXP-0015",
+  "version": "NT_OFFICIAL_POLICY_OVERLAY",
+  "captured_at_bj": "2026-12-08T07:01:27.190182+08:00",
+  "sources": [
+    {
+      "source": "PBC_RSS",
+      "tier": "T1_OFFICIAL",
+      "status": "OK",
+      "fetched": 6,
+      "relevant": 0,
+      "error": null
+    },
+    {
+      "source": "CSRC_NEWS",
+      "tier": "T1_OFFICIAL",
+      "status": "OK",
+      "fetched": 20,
+      "relevant": 0,
+      "error": null
+    },
+    {
+      "source": "GOV_POLICY",
+      "tier": "T1_OFFICIAL",
+      "status": "OK",
+      "fetched": 30,
+      "relevant": 0,
+      "error": null
+    }
+  ],
+  "source_health": "OK",
+  "events": [],
+  "source_tier": "T1_OFFICIAL",
+  "no_broker_orders": true,
+  "snapshot_sha256": "11d5e2b3c7de1e89b6ef179c63854eae213285f47e75eb86e0d4b6eacc4ddbd4"
+}
