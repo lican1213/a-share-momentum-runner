@@ -12,6 +12,10 @@ Source-backed **captured observations**, not broker fills. Latest failed attempt
 
 | Source class | Trade/record date | Run ID | Recorded status | Evidence |
 | --- | --- | --- | --- | --- |
+| V5 independent horizon path | 2026-12-09 | 48165612070-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_left_outcomes_v5/2026-12-09/48165612070-a1.json) |
+| V5 continuous paper ledger | 2026-12-09 | 48165612070-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_paper_accounts_v5/2026-12-09/48165612070-a1.json) |
+| V5 dated event router | 2026-12-09 | 48165459149-a1 | NO_NEW_FUNDING_EVENT | [JSON](../../records/national_team_router/2026-12-09/48165459149-a1.json) |
+| Official policy source observations | 2026-12-09 | 48165459149-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_policy/2026-12-09/48165459149-a1.json) |
 | V5 independent horizon path | 2026-12-09 | 48156777278-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_left_outcomes_v5/2026-12-09/48156777278-a1.json) |
 | V5 continuous paper ledger | 2026-12-09 | 48156777278-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_paper_accounts_v5/2026-12-09/48156777278-a1.json) |
 | V5 dated event router | 2026-12-09 | 48156660549-a1 | NO_NEW_FUNDING_EVENT | [JSON](../../records/national_team_router/2026-12-09/48156660549-a1.json) |
@@ -20,6 +24,7 @@ Source-backed **captured observations**, not broker fills. Latest failed attempt
 | Four-fund merged funding | 2026-12-09 | 48155677139 | PARTIAL_LATEST_WITH_PRIOR_FULL_FOUR_FACTOR | [JSON](../../records/national_team_merged/2026-12-09/48155677139-a1.json) |
 | CSI300 stock research watches | 2026-12-08 | 48155677139 | INDEX_PROXY_RESEARCH_WATCHLIST | [JSON](../../records/national_team_watch/2026-12-09/48155677139-a1.json) |
 | Official exchange PCF attempts | 2026-12-09 | 48155677139 | SSE_PCF_FETCHED_BUT_NOT_VERIFIED | [JSON](../../records/national_team_pcf/2026-12-09/48155677139-a1.json) |
+| V3 dated market and four-ETF replay | 2026-12-08 | 48165330882-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_v3/2026-12-08/48165330882-a1.json) |
 | V3 dated market and four-ETF replay | 2026-12-08 | 48156489672-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_v3/2026-12-08/48156489672-a1.json) |
 | V5 independent horizon path | 2026-12-08 | 48054684368-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_left_outcomes_v5/2026-12-08/48054684368-a1.json) |
 | V5 continuous paper ledger | 2026-12-08 | 48054684368-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_paper_accounts_v5/2026-12-08/48054684368-a1.json) |
