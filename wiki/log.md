@@ -2,8 +2,12 @@
 id: WIKI-LOG
 type: log
 status: maintained
-updated: 2026-12-12
+updated: 2026-12-13
 ---
+
+## 2026-12-13　[EXP-0020 追涨退出对照](experiments/EXP-0020-momentum-exits.md)
+
+规则提交 397791c。固定归档 48926637697 复算后，T+2 到期退出相对同期基准仍少 2.44 元。
 
 ## 2026-12-12　[EXP-0019 开盘可用仓位复核](experiments/EXP-0019-opening-capacity.md)
 

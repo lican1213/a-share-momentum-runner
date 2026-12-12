@@ -2,8 +2,12 @@
 id: OPEN-QUESTIONS
 type: open-questions
 status: active
-updated: 2026-12-12
+updated: 2026-12-13
 ---
+
+## 2026-12-13　[EXP-0020 追涨退出对照](experiments/EXP-0020-momentum-exits.md)
+
+在新的独立资金事件中，退出方式的差异能否在剔除最大盈利笔后持续，并跑赢同期 510300？
 
 ## 2026-12-12　[EXP-0019 开盘可用仓位复核](experiments/EXP-0019-opening-capacity.md)
 
