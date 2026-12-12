@@ -106,3 +106,83 @@ def test_close_windows_do_not_fill_missing_days_or_use_unpaired_zero():
     result = closing_windows([trade], bars, common=True)
     for window in result.values():
         assert window == {"paired": 0, "unpaired": 1, "net_cny": None, "excess_cny": None}
+
+
+def test_exp0019_walk_forward_by_actual_capture_time():
+    """Feed each archived observation in order, never the final bars upfront."""
+    from datetime import datetime
+    from national_team.left_entry_v4 import BJ
+    from national_team.paper_account_v5 import advance
+    from scripts.replay_v5_opening_order import ROOT, RUN, LEDGER, read, verify
+
+    original = read(ROOT / "records/national_team_paper_accounts_v5" / RUN)
+    verify(original, "snapshot_sha256", LEDGER)
+    budget_skips = {d["id"] for a in original["accounts"].values() for d in a["decisions"]
+                    if d.get("reason") == "LOT_CASH_OR_RISK_BUDGET"}
+    assert len(budget_skips) == 5
+    root = ROOT / "records/national_team_left_outcomes_v5"
+    paths = [p for p in root.glob("*/*-a1.json")
+             if "2026-11-02" <= p.parent.name <= "2026-12-12"
+             and p.stem.split("-")[0].isdigit() and int(p.stem.split("-")[0]) <= 48926637697]
+    assert len(paths) == 182
+    batches = sorted(map(read, paths), key=lambda x: x["capture_time"])
+    freezes, sessions = {}, set()
+    ledgers = {False: None, True: None}
+    for batch in batches:
+        verify(batch, "snapshot_sha256", batch["snapshot_sha256"])
+        events = {False: [], True: []}
+        for item in batch["results"]:
+            path = item["freeze_path"]
+            if path not in freezes:
+                f = read(ROOT / path)
+                verify(f, "freeze_payload_sha256", item["source_freeze_sha256"])
+                # Second run isolates the opening-order change from earlier
+                # versions of lot sizing. Never seed missing-price skips.
+                limited = copy.deepcopy(f)
+                for arm, policy in limited["paper_policies"].items():
+                    policy["orders"] = [
+                        o for o in policy["orders"]
+                        if f'{f["signal_session"]}:{arm}:{o["stock"]}' not in budget_skips]
+                limited.pop("freeze_payload_sha256")
+                limited["freeze_payload_sha256"] = digest(limited)
+                freezes[path] = (f, limited)
+            assert freezes[path][0]["freeze_payload_sha256"] == item["source_freeze_sha256"]
+            source = item["source_new_ohlc"]
+            assert digest(source) == item["source_new_ohlc_sha256"]
+            observed = datetime.fromisoformat(source["first_observed_at"]).astimezone(BJ)
+            for rows in source["bars_by_symbol"].values():
+                for bar in rows:
+                    assert bar["date"] <= observed.date().isoformat()
+                    if bar["date"] == observed.date().isoformat():
+                        assert (observed.hour, observed.minute) >= (15, 5)
+            sessions.update(r["date"] for r in source["bars_by_symbol"].get("510300", []))
+            for limited, freeze in zip((False, True), freezes[path]):
+                events[limited].append((freeze, source))
+        for limited, previous in ledgers.items():
+            ledger = advance(previous, events[limited], asof=batch["asof"],
+                             captured_at=batch["capture_time"])
+            assert not ledger["source_errors"]
+            assert ledger["trade_authorized"] is False and ledger["broker_orders"] == []
+            for arm, a in ledger["accounts"].items():
+                if previous:
+                    prior = previous["accounts"][arm]
+                    for field in ("decisions", "closed_trades"):
+                        assert a[field][:len(prior[field])] == prior[field]
+                assert len({d["id"] for d in a["decisions"]}) == len(a["decisions"])
+                assert len({t["stock"] for t in a["positions"]}) == len(a["positions"]) <= 2
+                assert all(t["entry_session"] < t["exit_session"] for t in a["closed_trades"])
+            ledgers[limited] = ledger
+
+    assert len(sessions) == 29 and len(freezes) == 16
+    for limited, ledger in ledgers.items():
+        assert ledger["last_market_session"] == "2026-12-11"
+        accounts = list(ledger["accounts"].values())
+        assert all(not a["positions"] for a in accounts)
+        assert sum(len(a["closed_trades"]) for a in accounts) == (41 if limited else 44)
+        assert sum(d.get("reason") == "ENTRY_OHLC_MISSING_NO_RETROSPECTIVE_FILL"
+                   for a in accounts for d in a["decisions"]) == 20
+        for a in accounts:
+            for day in sessions:
+                active = [t["stock"] for t in a["closed_trades"]
+                          if t["entry_session"] <= day <= t["exit_session"]]
+                assert len(active) == len(set(active)) <= 2

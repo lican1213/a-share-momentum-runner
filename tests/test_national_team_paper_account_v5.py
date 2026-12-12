@@ -376,3 +376,51 @@ def test_old_decisions_remain_untagged_after_upgrade_and_repeated_freezes():
                for d in decisions[1:])
     assert [d["status"] for d in decisions[1:]] == [
         "PAPER_OPEN_PROXY_FILLED", "PAPER_ENTRY_SKIPPED"]
+
+
+@pytest.mark.parametrize("observed,expected", [
+    ("2026-11-05T01:14:59+00:00", "PAPER_OPEN_PROXY_FILLED"),
+    ("2026-11-05T09:15:00+08:00", "MAX_TWO_OPEN_POSITIONS"),
+    ("2026-11-05T12:00:00+08:00", "MAX_TWO_OPEN_POSITIONS"),
+    ("2026-11-05T18:20:00+08:00", "MAX_TWO_OPEN_POSITIONS"),
+])
+def test_late_exit_requires_preauction_knowledge_to_free_capacity(observed, expected):
+    d0, d1, d2 = "2026-11-03", "2026-11-04", "2026-11-05"
+    old = _shallow_freeze("2026-11-02", d0, "600001", "600002")
+    new = _shallow_freeze(d1, d2, "600003")
+    _, incomplete = event(days=(d0, d1))
+    incomplete["bars_by_symbol"]["600001"].pop()
+    p = advance_day(None, (old, incomplete), d1)
+    _, bars = event(days=(d0, d1, d2))
+    bars["bars_by_symbol"]["600001"][1] = market(d1, high="10.5")
+    if observed != "2026-11-05T18:20:00+08:00":
+        # A separate run recovers yesterday's quote before today's final bar.
+        partial = copy.deepcopy(bars)
+        partial["first_observed_at"] = observed
+        for series in partial["bars_by_symbol"].values():
+            series.pop()
+        p = advance(p, [(old, partial)], asof=d2, captured_at=observed)
+    q = advance_day(p, (new, bars), d2)
+    account = q["accounts"]["SHALLOW_DIP"]
+    trade = account["closed_trades"][0]
+    assert trade["exit_session"] == d1 and trade["late_ohlc_reconciliation"]
+    decision = account["decisions"][-1]
+    assert decision.get("reason", decision["status"]) == expected
+    assert advance_day(q, (new, bars), d2)["accounts"] == q["accounts"]
+
+
+def test_late_exit_cannot_fund_a_past_open_even_with_an_empty_slot():
+    d0, d1, d2 = "2026-11-03", "2026-11-04", "2026-11-05"
+    old = _shallow_freeze("2026-11-02", d0, "600001")
+    new = _shallow_freeze(d1, d2, "600001", "600002")
+    _, incomplete = event(days=(d0, d1))
+    incomplete["bars_by_symbol"]["600001"].pop()
+    p = advance_day(None, (old, incomplete), d1)
+    p["accounts"]["SHALLOW_DIP"]["cash_cny"] = "500.00"
+    _, bars = event(days=(d0, d1, d2))
+    bars["bars_by_symbol"]["600001"][1] = market(d1, high="10.5")
+    q = advance_day(p, (new, bars), d2)
+    a = q["accounts"]["SHALLOW_DIP"]
+    assert [d.get("reason") for d in a["decisions"][1:]] == [
+        "ALREADY_HELD", "LOT_CASH_OR_RISK_BUDGET"]
+    assert not a["positions"] and float(a["cash_cny"]) > 4000
