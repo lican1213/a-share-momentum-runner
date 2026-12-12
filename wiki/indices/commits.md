@@ -12,6 +12,11 @@ This file lists **every commit available in this checkout**, not merely curated 
 
 | Date | Commit | Author | Change |
 | --- | --- | --- | --- |
+| 2026-12-12 | [ee3a963c23](https://github.com/lican1213/a-share-momentum-runner/commit/ee3a963c23380429db59775f5cb64edb732d5cc1) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 48993569331 [skip ci] |
+| 2026-12-12 | [d0b8c3592c](https://github.com/lican1213/a-share-momentum-runner/commit/d0b8c3592c6d07518bd1546ba87e6fe2826369e1) | Can Li | fix(v5): enforce opening capacity and late-quote cutoffs (EXP-0019) (#36) |
+| 2026-12-12 | [78e247eeb7](https://github.com/lican1213/a-share-momentum-runner/commit/78e247eeb7b281c41567d82f2a407ed76a773842) | Can Li | test(v5): replay 182 dated batches and reserve credits from late exit quotes until known |
+| 2026-12-12 | [c8dd06600e](https://github.com/lican1213/a-share-momentum-runner/commit/c8dd06600e4ef9e51fe372bd40c8f2cf478edbce) | Can Li | fix(v5): reserve overnight capacity before same-session exits and replay EXP-0019 |
+| 2026-12-12 | [99f59f0c79](https://github.com/lican1213/a-share-momentum-runner/commit/99f59f0c7952e59d65ee1d9942da063944572def) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-12-12 | [c83d93865a](https://github.com/lican1213/a-share-momentum-runner/commit/c83d93865a6cb327d67428d389508a717ba06bc1) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-12-12 | [276b29574b](https://github.com/lican1213/a-share-momentum-runner/commit/276b29574bf2d132e581b2c817d369dd5b0b4f8f) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 48926637697 [skip ci] |
 | 2026-12-12 | [226ab54c9f](https://github.com/lican1213/a-share-momentum-runner/commit/226ab54c9f1c014719ddf2e7b6acf50f6469ed3b) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |

@@ -12,6 +12,8 @@ Source-backed **captured observations**, not broker fills. Latest failed attempt
 
 | Source class | Trade/record date | Run ID | Recorded status | Evidence |
 | --- | --- | --- | --- | --- |
+| V5 independent horizon path | 2026-12-12 | 48993569331-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_left_outcomes_v5/2026-12-12/48993569331-a1.json) |
+| V5 continuous paper ledger | 2026-12-12 | 48993569331-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_paper_accounts_v5/2026-12-12/48993569331-a1.json) |
 | V5 independent horizon path | 2026-12-12 | 48926637697-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_left_outcomes_v5/2026-12-12/48926637697-a1.json) |
 | V5 continuous paper ledger | 2026-12-12 | 48926637697-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_paper_accounts_v5/2026-12-12/48926637697-a1.json) |
 | V5 independent horizon path | 2026-12-12 | 48923169316-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_left_outcomes_v5/2026-12-12/48923169316-a1.json) |
