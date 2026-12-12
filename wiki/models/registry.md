@@ -2,8 +2,12 @@
 id: MODEL-REGISTRY
 type: model-registry
 status: maintained
-updated: 2026-11-25
+updated: 2026-12-12
 ---
+
+## 2026-12-12　[EXP-0019 开盘可用仓位复核](../experiments/EXP-0019-opening-capacity.md)
+
+V5 连续账户新开盘决定采用 OVERNIGHT_CAPACITY_BEFORE_EXITS_V1，旧决定保留原状。固定交易的成本对照不参与路由。
 
 ## 2026-11-25：EXP-0018 择时/选股分离研究（候选分支，未替换生产）
 

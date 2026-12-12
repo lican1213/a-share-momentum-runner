@@ -1,4 +1,4 @@
-"""EXP-0014: one daily-OHLC paper ledger for the three existing V5 policies.
+"""EXP-0014: one daily-OHLC paper ledger for the four V5 policies.
 
 Prices are precommitted OHLC execution *scenarios*, never broker confirmations.
 Increment from the last persisted market session; do not backfill missed entries.
@@ -17,6 +17,7 @@ from national_team.left_entry_v5 import ARMS
 TARGET = Decimal("0.03")
 MAX_POSITIONS = 2
 MIN_COMMISSION = Decimal("5")
+OPENING_POLICY = "OVERNIGHT_CAPACITY_BEFORE_EXITS_V1"
 
 
 def _money(value):
@@ -220,10 +221,12 @@ def _enter(account, intent, stock_bar, etf_bar, day):
                 "s0_buy_total_cny": _money(etf_cost) if etf_shares else None,
             })
             account["decisions"].append({"id": key, "session": day,
+                                         "opening_policy": OPENING_POLICY,
                                          "status": "PAPER_OPEN_PROXY_FILLED",
                                          "shares": shares, "cash_cost_cny": _money(cost)})
             return
     account["decisions"].append({"id": key, "session": day,
+                                 "opening_policy": OPENING_POLICY,
                                  "status": "PAPER_ENTRY_SKIPPED", "reason": reason})
 
 
@@ -344,6 +347,16 @@ def advance(previous, events, *, asof, captured_at):
     for day in sessions:
         etf = bars["510300"][day]
         for arm, a in accounts.items():
+            # Reserve overnight positions and cash for the entire opening
+            # auction. Even a gap exit cannot finance an order at that same
+            # print. The entry-session guard below preserves stock T+1.
+            for intent in intents:
+                if intent["arm"] != arm or intent["intended_session"] != day:
+                    continue
+                key = f'{intent["signal_session"]}:{arm}:{intent["stock"]}'
+                if key not in existing_ids[arm]:
+                    _enter(a, intent, bars.get(intent["stock"], {}).get(day), etf, day)
+                    existing_ids[arm].add(key)
             still_open = []
             for pos in a["positions"]:
                 stock = bars.get(pos["stock"], {}).get(day)
@@ -364,13 +377,6 @@ def advance(previous, events, *, asof, captured_at):
                     pos["last_mark_session"] = day
                 still_open.append(pos)
             a["positions"] = still_open
-            for intent in intents:
-                if intent["arm"] != arm or intent["intended_session"] != day:
-                    continue
-                key = f'{intent["signal_session"]}:{arm}:{intent["stock"]}'
-                if key not in existing_ids[arm]:
-                    _enter(a, intent, bars.get(intent["stock"], {}).get(day), etf, day)
-                    existing_ids[arm].add(key)
         last = day
     for a in accounts.values():
         _summary(a, last)

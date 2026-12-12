@@ -2,8 +2,12 @@
 id: WIKI-LOG
 type: log
 status: maintained
-updated: 2026-11-25
+updated: 2026-12-12
 ---
+
+## 2026-12-12　[EXP-0019 开盘可用仓位复核](experiments/EXP-0019-opening-capacity.md)
+
+原 run 48926637697 的日线反例已复现。旧代码新增首轮 6 项反例均失败，修复后本地相关测试 102 项通过。全库 CI 见对应 PR，生产待验。
 
 ## 2026-11-25：EXP-0018 择时/选股分离研究（候选分支，未替换生产）
 

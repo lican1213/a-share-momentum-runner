@@ -71,3 +71,38 @@ def test_no_broker_orders_or_missing_arm_allowed():
     del obj["accounts"]["EARLY_ENTRY"]
     with pytest.raises(ValueError, match="incomplete"):
         audit(resign(obj))
+
+
+def test_fixed_dec12_replay_preserves_hard_skips_and_separates_new_momentum():
+    from scripts.replay_v5_opening_order import replay
+
+    report = replay()
+    assert report["trade_authorized"] is False
+    assert report["original"]["n"] == 49
+    arms = report["arms"]
+    assert sum(x["trades"] for x in arms.values()) == 41
+    assert sum(len(x["removed"]) for x in arms.values()) == 12
+    assert sum(len(x["added"]) for x in arms.values()) == 4
+    assert {k: (v["net_cny"], v["excess_cny"]) for k, v in arms.items()} == {
+        "SHALLOW_DIP": ("-572.93", "-717.10"),
+        "DEEP_DIP": ("-651.94", "-784.77"),
+        "R_BOUNCE": ("-331.53", "-619.72"),
+        "EARLY_ENTRY": ("-278.82", "-572.66"),
+    }
+    right = arms["R_BOUNCE"]
+    assert "2026-11-26:R_BOUNCE:601138" in right["removed"]
+    paired = right["exp0017_same_trades_through_10d"]
+    assert [paired[h]["paired"] for h in (2, 3, 5, 10)] == [5] * 4
+    assert paired[2]["excess_cny"] == "4.23"
+    assert paired[5]["excess_cny"] == "-704.07"
+
+
+def test_close_windows_do_not_fill_missing_days_or_use_unpaired_zero():
+    from scripts.replay_v5_opening_order import closing_windows
+
+    bars = {"510300": {day: {} for day in range(11)},
+            "600001": {day: {} for day in range(11) if day != 7}}
+    trade = {"stock": "600001", "entry_session": 0}
+    result = closing_windows([trade], bars, common=True)
+    for window in result.values():
+        assert window == {"paired": 0, "unpaired": 1, "net_cny": None, "excess_cny": None}

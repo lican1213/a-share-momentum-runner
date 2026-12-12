@@ -1,3 +1,7 @@
+## 2026-12-12　[EXP-0019 开盘可用仓位复核](wiki/experiments/EXP-0019-opening-capacity.md)
+
+旧模拟盘可能提前使用当日卖出名额。先查开盘顺序，再看净额。固定归档 49 笔重排为 41 笔，生产新市场日待验。
+
 ## 2026-11-30：V5报告完整性前置门（软件及生产读回PASS，通知验收OPEN）
 
 - **G0/G1 PASS（11/30 12:25）**：[PR34](https://github.com/lican1213/a-share-momentum-runner/pull/34) 最终head `ab31ef5acb10297995caf8062b1eff1930dc2cc6`，[全库CI 46353011779](https://github.com/lican1213/a-share-momentum-runner/actions/runs/46353011779) 实际399 PASS、52页Wiki PASS；squash main `f65c6d97c1958c0e96cbc80be60cfccc8c4f33d2`，[生产Wiki 46353144605](https://github.com/lican1213/a-share-momentum-runner/actions/runs/46353144605) SUCCESS，887条源记录、NATIONAL_TEAM_WIKI_INDEX_PERSISTED。两份main派生视图读回均先显示MATCHED_SNAPSHOT再输出原四组金额，账户/反馈同run46348747947；仍为37入场、30平仓、7持仓；11/27四ETF代理93.195495亿元，无历史交易改写。

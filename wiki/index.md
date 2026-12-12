@@ -2,8 +2,12 @@
 id: MOC-WIKI
 type: moc
 status: maintained
-updated: 2026-11-25
+updated: 2026-12-12
 ---
+
+## 2026-12-12　[EXP-0019 开盘可用仓位复核](experiments/EXP-0019-opening-capacity.md)
+
+查阅开盘顺序、原始归档、固定交易的退出期限对照及复现命令。
 
 ## 2026-11-25：EXP-0018 择时/选股分离研究（候选分支，未替换生产）
 

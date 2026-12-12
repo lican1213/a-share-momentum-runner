@@ -278,3 +278,101 @@ def test_exp0017_migration_does_not_reset_or_backfill_old_account():
     assert early["cash_cny"] == "30000.00"
     assert early["positions"] == []
     assert early["decisions"][0]["status"] == "LATE_INTENT_NO_BACKFILL"
+
+
+def _shallow_freeze(signal, day, *codes):
+    freeze, _ = event()
+    freeze.update(signal_session=signal, freeze_time=signal + "T18:10:00+08:00",
+                  paper_policies={"SHALLOW_DIP": {"orders": [
+                      {"stock": code, "intended_session": day} for code in codes]}})
+    return freeze
+
+
+@pytest.mark.parametrize("exit_bar,reason", [
+    (market("2026-11-04", high="10.5"), "TARGET_TOUCH_OHLC"),
+    (market("2026-11-04", low="9.5"), "STOP_TOUCH_OHLC_STOP_FIRST"),
+    (market("2026-11-04", low="9.5", high="10.5"), "STOP_TOUCH_OHLC_STOP_FIRST"),
+    (market("2026-11-04", "10.4", "10.4", "10.3", "10.5"), "GAP_TARGET_AT_OPEN"),
+])
+def test_full_open_does_not_reuse_a_same_session_exit(exit_bar, reason):
+    d0, d1, d2 = "2026-11-03", "2026-11-04", "2026-11-05"
+    old = _shallow_freeze("2026-11-02", d0, "600001", "600002")
+    new = _shallow_freeze(d0, d1, "600003")
+    _, s = event(days=(d0, d1))
+
+    def run(source):
+        return advance(None, [(old, source), (new, source)], asof=d1,
+                       captured_at=d1 + "T18:45:00+08:00")
+
+    baseline = run(s)["accounts"]["SHALLOW_DIP"]["decisions"]
+    s["bars_by_symbol"]["600001"][1] = exit_bar
+    p = run(s)
+    a = p["accounts"]["SHALLOW_DIP"]
+    assert a["closed_trades"][0]["exit_reason"] == reason
+    assert a["decisions"] == baseline
+    assert a["decisions"][-1]["reason"] == "MAX_TWO_OPEN_POSITIONS"
+    # Previous skip is final. A new signal can use the vacant slot tomorrow.
+    future = _shallow_freeze(d1, d2, "600003")
+    _, bars = event(days=(d2,))
+    q = advance(p, [(new, bars), (future, bars)], asof=d2,
+                captured_at=d2 + "T18:45:00+08:00")
+    a = q["accounts"]["SHALLOW_DIP"]
+    assert a["decisions"][:-1] == baseline
+    assert a["decisions"][-1]["status"] == "PAPER_OPEN_PROXY_FILLED"
+    assert a["positions"][0]["stock"] == "600003"
+    assert a["positions"][0]["held_sessions"] == 0
+
+
+def test_intraday_target_cannot_let_same_stock_reenter_at_earlier_open():
+    d0, d1 = "2026-11-26", "2026-11-27"
+    old = _shallow_freeze("2026-11-25", d0, "601138")
+    new = _shallow_freeze(d0, d1, "601138", "601328")
+    _, s = event(days=(d0, d1))
+    s["bars_by_symbol"]["601138"] = [
+        market(d0, "40.41", "41", "40", "42"),
+        market(d1, "41.20", "42", "41", "43")]
+    s["bars_by_symbol"]["601328"] = [market(d1, high="11", low="9")]
+    p = advance(None, [(new, s), (old, s)], asof=d1,
+                captured_at=d1 + "T18:45:00+08:00")
+    a = p["accounts"]["SHALLOW_DIP"]
+    assert a["decisions"][1].get("reason") == "ALREADY_HELD"
+    assert a["decisions"][2]["status"] == "PAPER_OPEN_PROXY_FILLED"
+    assert [t["stock"] for t in a["closed_trades"]] == ["601138"]
+    assert [t["stock"] for t in a["positions"]] == ["601328"]
+    assert a["positions"][0]["held_sessions"] == 0
+
+
+def test_time_exit_reserves_slots_until_next_open_in_batched_and_daily_runs():
+    d0, d1, d2 = "2026-11-03", "2026-11-04", "2026-11-05"
+    old = _shallow_freeze("2026-11-02", d0, "600001", "600002")
+    new = _shallow_freeze(d1, d2, "600003")
+    _, early = event(days=(d0, d1))
+    p = advance_day(None, (old, early), d1)
+    _, s = event(days=(d0, d1, d2))
+    for prev in [None, p]:
+        q = advance(prev, [(old, s), (new, s)], asof=d2,
+                    captured_at=d2 + "T18:45:00+08:00")
+        a = q["accounts"]["SHALLOW_DIP"]
+        assert a["decisions"][-1].get("reason") == "MAX_TWO_OPEN_POSITIONS"
+        assert len(a["closed_trades"]) == 2 and not a["positions"]
+        assert advance_day(q, (new, s), d2)["accounts"] == q["accounts"]
+
+
+def test_old_decisions_remain_untagged_after_upgrade_and_repeated_freezes():
+    d0, d1 = "2026-11-03", "2026-11-04"
+    old = _shallow_freeze("2026-11-02", d0, "600001")
+    new = _shallow_freeze(d0, d1, "600002", "600003")
+    _, s0 = event(days=(d0,))
+    p = advance_day(None, (old, s0), d0)
+    prior = p["accounts"]["SHALLOW_DIP"]["decisions"][0]
+    prior.pop("opening_policy", None)
+    legacy = copy.deepcopy(prior)
+    _, s = event(days=(d0, d1))
+    q = advance(p, [(old, s), (new, s), (new, s)], asof=d1,
+                captured_at=d1 + "T18:45:00+08:00")
+    decisions = q["accounts"]["SHALLOW_DIP"]["decisions"]
+    assert len(decisions) == 3 and decisions[0] == legacy
+    assert all(d["opening_policy"] == "OVERNIGHT_CAPACITY_BEFORE_EXITS_V1"
+               for d in decisions[1:])
+    assert [d["status"] for d in decisions[1:]] == [
+        "PAPER_OPEN_PROXY_FILLED", "PAPER_ENTRY_SKIPPED"]
