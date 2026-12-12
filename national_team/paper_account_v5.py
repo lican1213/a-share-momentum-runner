@@ -1,4 +1,4 @@
-"""EXP-0014: one daily-OHLC paper ledger for the three existing V5 policies.
+"""EXP-0014: one daily-OHLC paper ledger for the four V5 policies.
 
 Prices are precommitted OHLC execution *scenarios*, never broker confirmations.
 Increment from the last persisted market session; do not backfill missed entries.
@@ -10,13 +10,14 @@ from datetime import datetime
 from decimal import Decimal
 
 from national_team.left_entry_v4 import (
-    CAPITAL, FEE_RATE, MAX_LOSS_PER_STOCK, SLIPPAGE_RATE,
+    BJ, CAPITAL, FEE_RATE, MAX_LOSS_PER_STOCK, SLIPPAGE_RATE,
     STAMP_SELL_RATE, STOP_DISTANCE, d, digest, plan_lots,
 )
 from national_team.left_entry_v5 import ARMS
 TARGET = Decimal("0.03")
 MAX_POSITIONS = 2
 MIN_COMMISSION = Decimal("5")
+OPENING_POLICY = "OVERNIGHT_CAPACITY_BEFORE_EXITS_V1"
 
 
 def _money(value):
@@ -176,16 +177,25 @@ def _enter(account, intent, stock_bar, etf_bar, day):
     existing = {p["id"] for p in account["positions"]}
     if key in existing or any(x["id"] == key for x in account["closed_trades"]):
         return
+    # Settlement may have recovered a pending bar after this auction,
+    # including in a previous run earlier today. Reserve both slot and cash
+    # until the first opening whose freeze cutoff follows reconciliation.
+    cutoff = datetime.fromisoformat(day + "T09:15:00").replace(tzinfo=BJ)
+    reserved = [t for t in account["closed_trades"]
+                if t.get("reconciled_at") and _time(t["reconciled_at"]) >= cutoff]
+    opening_positions = account["positions"] + reserved
+    available = d(account["cash_cny"], "cash") - sum(
+        (d(t["reconciled_credit_cny"], "credit") for t in reserved), Decimal(0))
     reason = None
     if stock_bar is None:
         reason = "ENTRY_OHLC_MISSING_NO_RETROSPECTIVE_FILL"
-    elif any(p["stock"] == intent["stock"] for p in account["positions"]):
+    elif any(p["stock"] == intent["stock"] for p in opening_positions):
         reason = "ALREADY_HELD"
-    elif len(account["positions"]) >= MAX_POSITIONS:
+    elif len(opening_positions) >= MAX_POSITIONS:
         reason = "MAX_TWO_OPEN_POSITIONS"
     else:
         gross_held = sum((d(p["entry_open_raw"], "entry") * p["shares"]
-                          for p in account["positions"]), Decimal(0))
+                          for p in opening_positions), Decimal(0))
         sized = plan_lots(stock_bar["open"], gross_held)
         shares = sized["shares_indicative"]
         # The indicative planner ignores minimum commission. Reduce whole lots
@@ -194,7 +204,7 @@ def _enter(account, intent, stock_bar, etf_bar, day):
         while shares:
             cost = _buy(stock_bar["open"], shares)
             stop_proceeds = _sell(stock_bar["open"] * (1 - STOP_DISTANCE), shares)
-            if cost <= d(account["cash_cny"], "cash") and cost - stop_proceeds <= MAX_LOSS_PER_STOCK:
+            if cost <= available and cost - stop_proceeds <= MAX_LOSS_PER_STOCK:
                 break
             shares -= 100
         if not shares:
@@ -220,10 +230,12 @@ def _enter(account, intent, stock_bar, etf_bar, day):
                 "s0_buy_total_cny": _money(etf_cost) if etf_shares else None,
             })
             account["decisions"].append({"id": key, "session": day,
+                                         "opening_policy": OPENING_POLICY,
                                          "status": "PAPER_OPEN_PROXY_FILLED",
                                          "shares": shares, "cash_cost_cny": _money(cost)})
             return
     account["decisions"].append({"id": key, "session": day,
+                                 "opening_policy": OPENING_POLICY,
                                  "status": "PAPER_ENTRY_SKIPPED", "reason": reason})
 
 
@@ -268,7 +280,7 @@ def _summary(account, last_session):
     }
 
 
-def _reconcile_late_quotes(accounts, bars, last):
+def _reconcile_late_quotes(accounts, bars, last, captured_at):
     """Revisit missing EXIT quotes, never missed entries, in session order.
 
     The ETF calendar can advance ahead of stock OHLC publication. Persisting
@@ -296,9 +308,14 @@ def _reconcile_late_quotes(accounts, bars, last):
                 holding_days = pos["held_sessions"] - future_sessions
                 exit_candidate = _exit_order(pos, stock, holding_days)
                 if exit_candidate:
+                    prior_cash = d(account["cash_cny"], "cash")
                     _close(account, pos, day=day, price=exit_candidate[0],
                            reason=exit_candidate[1], etf_bar=etf[day],
                            late_ohlc_reconciliation=True)
+                    account["closed_trades"][-1].update(
+                        reconciled_at=captured_at,
+                        reconciled_credit_cny=_money(d(account["cash_cny"], "cash") - prior_cash),
+                    )
                     closed = True
                     break
                 pos["last_mark_close"] = format(stock["close"], "f")
@@ -325,7 +342,7 @@ def advance(previous, events, *, asof, captured_at):
     for account in accounts.values():
         account.pop("summary", None)
     bars, intents, errors = _quotes(events, asof, captured_at)
-    _reconcile_late_quotes(accounts, bars, last)
+    _reconcile_late_quotes(accounts, bars, last, captured_at)
     sessions = sorted(day for day in bars.get("510300", {}) if day <= asof and
                       (last is None or day > last))
     existing_ids = {
@@ -344,6 +361,16 @@ def advance(previous, events, *, asof, captured_at):
     for day in sessions:
         etf = bars["510300"][day]
         for arm, a in accounts.items():
+            # Reserve overnight positions and cash for the entire opening
+            # auction. Even a gap exit cannot finance an order at that same
+            # print. The entry-session guard below preserves stock T+1.
+            for intent in intents:
+                if intent["arm"] != arm or intent["intended_session"] != day:
+                    continue
+                key = f'{intent["signal_session"]}:{arm}:{intent["stock"]}'
+                if key not in existing_ids[arm]:
+                    _enter(a, intent, bars.get(intent["stock"], {}).get(day), etf, day)
+                    existing_ids[arm].add(key)
             still_open = []
             for pos in a["positions"]:
                 stock = bars.get(pos["stock"], {}).get(day)
@@ -364,13 +391,6 @@ def advance(previous, events, *, asof, captured_at):
                     pos["last_mark_session"] = day
                 still_open.append(pos)
             a["positions"] = still_open
-            for intent in intents:
-                if intent["arm"] != arm or intent["intended_session"] != day:
-                    continue
-                key = f'{intent["signal_session"]}:{arm}:{intent["stock"]}'
-                if key not in existing_ids[arm]:
-                    _enter(a, intent, bars.get(intent["stock"], {}).get(day), etf, day)
-                    existing_ids[arm].add(key)
         last = day
     for a in accounts.values():
         _summary(a, last)

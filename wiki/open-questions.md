@@ -2,8 +2,12 @@
 id: OPEN-QUESTIONS
 type: open-questions
 status: active
-updated: 2026-11-02
+updated: 2026-12-12
 ---
+
+## 2026-12-12　[EXP-0019 开盘可用仓位复核](experiments/EXP-0019-opening-capacity.md)
+
+新市场日能否在保持旧业务 ID 的同时，以隔夜余额和仓位完成新开盘，并在后续反馈中按相同成本和期限比较？
 
 ## 2026-11-02：EXP-0013真实数据成熟点
 
