@@ -12,6 +12,8 @@ This file lists **every commit available in this checkout**, not merely curated 
 
 | Date | Commit | Author | Change |
 | --- | --- | --- | --- |
+| 2026-12-14 | [b24e582ad6](https://github.com/lican1213/a-share-momentum-runner/commit/b24e582ad65a17cc7d71d461bbf4790d252ee398) | github-actions[bot] | data: archive actual ETF provider attempt 49323373175 [skip ci] |
+| 2026-12-14 | [aa9e949001](https://github.com/lican1213/a-share-momentum-runner/commit/aa9e949001e0e4099cf4dc9739ff3afb1d56a45a) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-12-14 | [7f5c0df2d1](https://github.com/lican1213/a-share-momentum-runner/commit/7f5c0df2d1c797d1c45b381f8471b08a8304a555) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 49309691262 [skip ci] |
 | 2026-12-14 | [4c104676d1](https://github.com/lican1213/a-share-momentum-runner/commit/4c104676d15e718165d50ce6e62b92570f396778) | Can Li | Fix V5 stale 510300 benchmark fallback (#38) |
 | 2026-12-14 | [e9bd5165ff](https://github.com/lican1213/a-share-momentum-runner/commit/e9bd5165ffe4f405cdc069277a0d3e05a7748cde) | Can Li | test(v5): stale Friday benchmark, raw fallback and conflict rejection |
