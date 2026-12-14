@@ -158,3 +158,63 @@ def test_batch_uses_one_primary_request_per_symbol_and_finalized_session(monkeyp
     assert set(view["bars_by_symbol"])=={"510300","600002","600003"}
     assert view["bars_by_symbol"]["510300"]==[{"date":"2026-11-04"}]
     assert view["capture_time"]==shared["capture_time"]
+
+
+def test_benchmark_stale_sina_falls_back_to_raw_tencent():
+    from scripts import track_national_team_left_entry_v5 as tracker
+    import pytest
+    pd = pytest.importorskip("pandas")
+    friday = {"date":"2026-12-11","open":"4.06","high":"4.075","low":"4.025","close":"4.067"}
+    monday = {"date":"2026-12-14","open":"4.08","high":"4.11","low":"4.05","close":"4.09"}
+
+    class Fake:
+        def fund_etf_hist_sina(self, **kwargs):
+            assert kwargs == {"symbol":"sh510300"}
+            return pd.DataFrame([friday])
+        def stock_zh_a_hist_tx(self, **kwargs):
+            assert kwargs == {"symbol":"sh510300","start_date":"20261211","end_date":"20261214","adjust":""}
+            return pd.DataFrame([friday,monday])
+
+    item, errors = tracker.benchmark_quotes(Fake(),"2026-12-11","2026-12-14")
+    assert item["bars"] == [friday,monday]
+    assert item["source_url"] == "https://gu.qq.com/sh510300"
+    assert errors["SINA_ETF:510300"] == "STALE_LAST_SESSION:2026-12-11"
+    assert item["source_sha256"]
+
+
+def test_benchmark_rejects_conflict_and_future_or_invalid_prices():
+    from scripts import track_national_team_left_entry_v5 as tracker
+    import pytest
+    pd = pytest.importorskip("pandas")
+    friday = {"date":"2026-12-11","open":"4","high":"4.2","low":"3.9","close":"4.1"}
+    monday = {**friday,"date":"2026-12-14"}
+
+    class Fake:
+        def fund_etf_hist_sina(self, **kwargs):
+            return pd.DataFrame([friday])
+        def stock_zh_a_hist_tx(self, **kwargs):
+            return pd.DataFrame(self.bars)
+
+    for bars in ([{**friday,"close":"4.15"},monday],
+                 [friday,{**monday,"high":"3"}],
+                 [friday,{**monday,"date":"2026-12-15"}],
+                 [friday,friday,monday]):
+        fake = Fake()
+        fake.bars = bars
+        item, errors = tracker.benchmark_quotes(fake,"2026-12-11","2026-12-14")
+        assert item["bars"] == [friday]
+        assert "TENCENT_ETF:510300" in errors
+
+
+def test_benchmark_fresh_sina_does_not_call_tencent():
+    from scripts import track_national_team_left_entry_v5 as tracker
+    import pytest
+    pd = pytest.importorskip("pandas")
+    bar = {"date":"2026-12-14","open":"4","high":"4.2","low":"3.9","close":"4.1"}
+    class Fake:
+        def fund_etf_hist_sina(self, **kwargs):
+            return pd.DataFrame([bar])
+        def stock_zh_a_hist_tx(self, **kwargs):
+            raise AssertionError("redundant request")
+    item, errors = tracker.benchmark_quotes(Fake(),"2026-12-11","2026-12-14")
+    assert item["bars"] == [bar] and errors == {}
