@@ -12,6 +12,11 @@ This file lists **every commit available in this checkout**, not merely curated 
 
 | Date | Commit | Author | Change |
 | --- | --- | --- | --- |
+| 2026-12-14 | [7f5c0df2d1](https://github.com/lican1213/a-share-momentum-runner/commit/7f5c0df2d1c797d1c45b381f8471b08a8304a555) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 49309691262 [skip ci] |
+| 2026-12-14 | [4c104676d1](https://github.com/lican1213/a-share-momentum-runner/commit/4c104676d15e718165d50ce6e62b92570f396778) | Can Li | Fix V5 stale 510300 benchmark fallback (#38) |
+| 2026-12-14 | [e9bd5165ff](https://github.com/lican1213/a-share-momentum-runner/commit/e9bd5165ffe4f405cdc069277a0d3e05a7748cde) | Can Li | test(v5): stale Friday benchmark, raw fallback and conflict rejection |
+| 2026-12-14 | [f47f2b7af9](https://github.com/lican1213/a-share-momentum-runner/commit/f47f2b7af9548b961082d7a66e7406add0a7a18d) | Can Li | fix(v5): recover stale benchmark via independently validated raw Tencent bars |
+| 2026-12-14 | [64c46b2ea5](https://github.com/lican1213/a-share-momentum-runner/commit/64c46b2ea595a0975764cb7fcb4da2f523ad7aba) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-12-14 | [ba47bbba7b](https://github.com/lican1213/a-share-momentum-runner/commit/ba47bbba7bfd6b89e854c3c52fd185413f3cbc36) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 49272631880 [skip ci] |
 | 2026-12-14 | [1a1fc924d1](https://github.com/lican1213/a-share-momentum-runner/commit/1a1fc924d13cb277287aa156bf0fd4464e2981b0) | github-actions[bot] | records(exp0012): route event and append paper evidence 49272519414 [skip ci] |
 | 2026-12-14 | [3f9213b92e](https://github.com/lican1213/a-share-momentum-runner/commit/3f9213b92ee37668f65259ccb3fd3a01fc8108ee) | github-actions[bot] | records(v3): append source-hashed four-ETF replay 49272412386-a1 |
