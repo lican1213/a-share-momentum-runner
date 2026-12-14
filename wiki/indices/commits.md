@@ -2,7 +2,7 @@
 id: GENERATED-COMMITS
 type: log
 status: maintained
-updated: 2026-12-12
+updated: 2026-12-14
 ---
 # 全部Git提交历史（自动索引）
 
@@ -12,6 +12,10 @@ This file lists **every commit available in this checkout**, not merely curated 
 
 | Date | Commit | Author | Change |
 | --- | --- | --- | --- |
+| 2026-12-14 | [4b047e3168](https://github.com/lican1213/a-share-momentum-runner/commit/4b047e31686794c5d400c2d815a7628f6b92d88f) | github-actions[bot] | data: archive actual ETF provider attempt 49271227949 [skip ci] |
+| 2026-12-13 | [82c14357cd](https://github.com/lican1213/a-share-momentum-runner/commit/82c14357cdd0a237456a3489ff09b7cc5d24b72b) | Can Li | research: replay four paired momentum exits with a common T+2 benchmark |
+| 2026-12-13 | [397791cc13](https://github.com/lican1213/a-share-momentum-runner/commit/397791cc130fa0e1835b41a2416ec185a1c89cc2) | Can Li | docs: fix EXP-0020 four-arm exit rules before adding the trailing run |
+| 2026-12-12 | [d8788c52b3](https://github.com/lican1213/a-share-momentum-runner/commit/d8788c52b3628f28853baca9f80389b5a3a99ba1) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-12-12 | [ee3a963c23](https://github.com/lican1213/a-share-momentum-runner/commit/ee3a963c23380429db59775f5cb64edb732d5cc1) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 48993569331 [skip ci] |
 | 2026-12-12 | [d0b8c3592c](https://github.com/lican1213/a-share-momentum-runner/commit/d0b8c3592c6d07518bd1546ba87e6fe2826369e1) | Can Li | fix(v5): enforce opening capacity and late-quote cutoffs (EXP-0019) (#36) |
 | 2026-12-12 | [78e247eeb7](https://github.com/lican1213/a-share-momentum-runner/commit/78e247eeb7b281c41567d82f2a407ed76a773842) | Can Li | test(v5): replay 182 dated batches and reserve credits from late exit quotes until known |
