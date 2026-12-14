@@ -44,6 +44,59 @@ def finalized_cutoff(now):
             else local.date() - timedelta(days=1)).isoformat()
 
 
+def benchmark_quotes(ak, start, end):
+    """Try independent raw ETF daily prices; nonempty but stale is not fresh."""
+    from decimal import Decimal
+    from datetime import date
+
+    def validated(frame, url):
+        if frame is None or frame.empty:
+            raise ValueError("empty independent benchmark")
+        bars = sorted((row for row in rows(frame) if start <= row["date"] <= end),
+                      key=lambda row: row["date"])
+        if not bars or len({row["date"] for row in bars}) != len(bars):
+            raise ValueError("missing or duplicate ETF daily bars")
+        for row in bars:
+            date.fromisoformat(row["date"])
+            op, hi, lo, cl = (Decimal(row[k]) for k in ("open", "high", "low", "close"))
+            if (not all(x.is_finite() and x > 0 for x in (op, hi, lo, cl))
+                    or lo > min(op, cl) or hi < max(op, cl)):
+                raise ValueError("invalid ETF OHLC")
+        return {"bars": bars, "source_url": url,
+                "source_sha256": hashlib.sha256(frame.to_csv(index=False).encode()).hexdigest()}
+
+    errors, sina = {}, None
+    try:
+        sina = validated(ak.fund_etf_hist_sina(symbol="sh510300"),
+                         "https://finance.sina.com.cn/")
+        if sina["bars"][-1]["date"] == end:
+            return sina, errors
+        errors["SINA_ETF:510300"] = "STALE_LAST_SESSION:" + sina["bars"][-1]["date"]
+    except Exception as exc:
+        errors["SINA_ETF:510300"] = type(exc).__name__ + ":" + str(exc)[:120]
+
+    try:
+        tx = validated(ak.stock_zh_a_hist_tx(symbol="sh510300",
+                        start_date=start.replace("-", ""), end_date=end.replace("-", ""),
+                        adjust=""), "https://gu.qq.com/sh510300")
+        if sina is not None:
+            previous = {b["date"]: b for b in sina["bars"]}
+            alternative = {b["date"]: b for b in tx["bars"]}
+            if not previous.keys() <= alternative.keys():
+                raise ValueError("Tencent does not cover previously observed dates")
+            if any(Decimal(row[k]) != Decimal(alternative[day][k])
+                   for day, row in previous.items() for k in ("open", "high", "low", "close")):
+                raise ValueError("cross-source raw OHLC conflict")
+            if tx["bars"][-1]["date"] <= sina["bars"][-1]["date"]:
+                raise ValueError("Tencent is not fresher")
+        if tx["bars"][-1]["date"] != end:
+            errors["TENCENT_ETF:510300"] = "STALE_LAST_SESSION:" + tx["bars"][-1]["date"]
+        return tx, errors
+    except Exception as exc:
+        errors["TENCENT_ETF:510300"] = type(exc).__name__ + ":" + str(exc)[:120]
+    return sina, errors
+
+
 def backup_quotes(ak, codes, start, end):
     # Baostock is only the individual-stock source. The ETF benchmark uses
     # its own independent Sina daily-price feed, not an ETF-share substitute.
@@ -56,18 +109,10 @@ def backup_quotes(ak, codes, start, end):
     else:
         source, errors = {}, {}
     if "510300" in codes:
-        try:
-            frame = ak.fund_etf_hist_sina(symbol="sh510300")
-            if frame is None or frame.empty:
-                raise ValueError("empty independent benchmark")
-            bars = sorted((row for row in rows(frame) if start <= row["date"] <= end),
-                          key=lambda row: row["date"])
-            if not bars or len({row["date"] for row in bars}) != len(bars):
-                raise ValueError("missing or duplicate ETF daily bars")
-            source["510300"] = {"bars": bars, "source_url": "https://finance.sina.com.cn/",
-                                "source_sha256": hashlib.sha256(frame.to_csv(index=False).encode()).hexdigest()}
-        except Exception as exc:
-            errors["510300"] = "SINA_ETF:" + type(exc).__name__ + ":" + str(exc)[:120]
+        item, benchmark_errors = benchmark_quotes(ak, start, end)
+        if item is not None:
+            source["510300"] = item
+        errors.update(benchmark_errors)
     return source, errors
 
 
