@@ -2,7 +2,7 @@
 id: GENERATED-COMMITS
 type: log
 status: maintained
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 # 全部Git提交历史（自动索引）
 
@@ -12,6 +12,10 @@ This file lists **every commit available in this checkout**, not merely curated 
 
 | Date | Commit | Author | Change |
 | --- | --- | --- | --- |
+| 2026-12-17 | [d678d4acd6](https://github.com/lican1213/a-share-momentum-runner/commit/d678d4acd6c2676ae0857bf506f9ca8c421af77a) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 50099571044 [skip ci] |
+| 2026-12-17 | [7eb920a5db](https://github.com/lican1213/a-share-momentum-runner/commit/7eb920a5db28186a70dba042498f9aec0941255b) | github-actions[bot] | records(exp0012): route event and append paper evidence 50099416099 [skip ci] |
+| 2026-12-17 | [54f25af9eb](https://github.com/lican1213/a-share-momentum-runner/commit/54f25af9ebf27ce2decb5e5969ae4906fc1c11ef) | github-actions[bot] | records(v4): append F1/F2 forward OHLC scenario 50095382638-a1 |
+| 2026-12-17 | [225f58ba0b](https://github.com/lican1213/a-share-momentum-runner/commit/225f58ba0b5adbbad179a50f2414b9afccf275c2) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-12-17 | [342ee373c4](https://github.com/lican1213/a-share-momentum-runner/commit/342ee373c42452c6c9154fe9ada87a7ee9451023) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 50094285212 [skip ci] |
 | 2026-12-17 | [2436d6e361](https://github.com/lican1213/a-share-momentum-runner/commit/2436d6e3615d8460d28a2658a23bfa02e9841618) | github-actions[bot] | records(exp0012): route event and append paper evidence 50094137929 [skip ci] |
 | 2026-12-17 | [8325a15a84](https://github.com/lican1213/a-share-momentum-runner/commit/8325a15a84f99025aa08ba46a1e2c75543a9e964) | github-actions[bot] | records(v3): append source-hashed four-ETF replay 50093982749-a1 |
