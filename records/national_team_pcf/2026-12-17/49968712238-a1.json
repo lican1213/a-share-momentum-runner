@@ -1,0 +1,23 @@
+{
+  "status": "SSE_PCF_FETCHED_BUT_NOT_VERIFIED",
+  "run_id": "49968712238",
+  "attempt": "1",
+  "captured_at": "2026-12-17T11:40:12.344591+08:00",
+  "exchange_url": "https://www.sse.com.cn/disclosure/fund/etflist/",
+  "sources": {
+    "510330_ISSUER": {
+      "status": "NO_DATED_OFFICIAL_PCF_IN_HTTP_RESPONSE",
+      "code": "510330",
+      "first_observed_at": "2026-12-17T11:40:15.256291+08:00",
+      "issuer_original": true,
+      "http_response_sha256": "8950ba49a38de62107141b2e669fb492d531b4c1a0e361c5afd41fc9aec801b3"
+    }
+  },
+  "errors": [
+    "510300:ConnectionError:('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+    "510310:ConnectionError:('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+    "510330:ConnectionError:('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+  ],
+  "source_kind": "ORIGINAL_EXCHANGE_HTTP_PCF_NOT_INDEX_WEIGHTS",
+  "usable_pcf_count": 0
+}
