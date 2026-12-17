@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "status": "THIRD_PARTY_OBSERVED_NOT_OFFICIAL_PIT",
+  "basket": "SHADOW35_20261126_V1",
+  "session": "2026-12-16",
+  "first_observed_at": "2026-12-17T23:13:39.018958+08:00",
+  "upstream_generated_unverified": "2026-12-16 22:33",
+  "upstream_generated_timezone_verified": false,
+  "source_commit": "4b2bbad629e26f842ba8e5eb8b170dd5b03a42e4",
+  "source_sha256": "8d2c1a788c708e5c2089d52f479b57b2e8892cdaf7675d7a3bbe6bfd43629bbe",
+  "source_url": "https://github.com/wj624/national-team-etf-flow/blob/4b2bbad629e26f842ba8e5eb8b170dd5b03a42e4/latest.json",
+  "groups": {
+    "沪深300": {
+      "net_100m_cny_rounded": "10.0",
+      "negative_funds": 1,
+      "funds": 5
+    },
+    "中证A500": {
+      "net_100m_cny_rounded": "-7.6",
+      "negative_funds": 6,
+      "funds": 8
+    },
+    "科创板50": {
+      "net_100m_cny_rounded": "33.5",
+      "negative_funds": 2,
+      "funds": 3
+    },
+    "中证1000": {
+      "net_100m_cny_rounded": "70.1",
+      "negative_funds": 0,
+      "funds": 5
+    },
+    "创业板": {
+      "net_100m_cny_rounded": "-4.7",
+      "negative_funds": 2,
+      "funds": 3
+    },
+    "上证50": {
+      "net_100m_cny_rounded": "-0.1",
+      "negative_funds": 1,
+      "funds": 2
+    },
+    "创业板50": {
+      "net_100m_cny_rounded": "-2.2",
+      "negative_funds": 1,
+      "funds": 1
+    },
+    "中证500": {
+      "net_100m_cny_rounded": "42.2",
+      "negative_funds": 0,
+      "funds": 3
+    },
+    "深证100": {
+      "net_100m_cny_rounded": "0.5",
+      "negative_funds": 0,
+      "funds": 1
+    },
+    "中证800": {
+      "net_100m_cny_rounded": "-0.5",
+      "negative_funds": 1,
+      "funds": 1
+    },
+    "上证180": {
+      "net_100m_cny_rounded": "0.0",
+      "negative_funds": 1,
+      "funds": 1
+    },
+    "上证180金融": {
+      "net_100m_cny_rounded": "0.0",
+      "negative_funds": 1,
+      "funds": 1
+    },
+    "MSCI中国A50": {
+      "net_100m_cny_rounded": "0.1",
+      "negative_funds": 0,
+      "funds": 1
+    }
+  },
+  "core_four": {
+    "net_100m_cny_rounded": "10.0",
+    "negative_funds": 1,
+    "funds": 4
+  },
+  "expanded_ex_core": {
+    "net_100m_cny_rounded": "131.3",
+    "negative_funds": 15,
+    "funds": 31
+  },
+  "all_funds": {
+    "net_100m_cny_rounded": "141.3",
+    "negative_funds": 16,
+    "funds": 35
+  },
+  "upstream_reported_total_100m_cny": "141.2",
+  "rows": {
+    "560010": {
+      "group": "中证1000",
+      "shares_100m_rounded": "75.8",
+      "share_change_100m_rounded": "15.24",
+      "nav_cny": "2.5886",
+      "net_100m_cny_rounded": "39.5"
+    },
+    "588080": {
+      "group": "科创板50",
+      "shares_100m_rounded": "723.3",
+      "share_change_100m_rounded": "25.17",
+      "nav_cny": "1.3741",
+      "net_100m_cny_rounded": "34.6"
+    },
+    "159922": {
+      "group": "中证500",
+      "shares_100m_rounded": "64.9",
+      "share_change_100m_rounded": "8.88",
+      "nav_cny": "2.6801",
+      "net_100m_cny_rounded": "23.8"
+    },
+    "512100": {
+      "group": "中证1000",
+      "shares_100m_rounded": "333.4",
+      "share_change_100m_rounded": "6.42",
+      "nav_cny": "2.5258",
+      "net_100m_cny_rounded": "16.2"
+    },
+    "510500": {
+      "group": "中证500",
+      "shares_100m_rounded": "148.0",
+      "share_change_100m_rounded": "2.368",
+      "nav_cny": "6.6035",
+      "net_100m_cny_rounded": "15.6"
+    },
+    "159845": {
+      "group": "中证1000",
+      "shares_100m_rounded": "31.7",
+      "share_change_100m_rounded": "3.87",
+      "nav_cny": "2.5927",
+      "net_100m_cny_rounded": "10.0"
+    },
+    "510310": {
+      "group": "沪深300",
+      "shares_100m_rounded": "337.1",
+      "share_change_100m_rounded": "1.134",
+      "nav_cny": "3.9565",
+      "net_100m_cny_rounded": "4.5"
+    },
+    "510300": {
+      "group": "沪深300",
+      "shares_100m_rounded": "600.4",
+      "share_change_100m_rounded": "1.044",
+      "nav_cny": "4.0711",
+      "net_100m_cny_rounded": "4.3"
+    },
+    "159915": {
+      "group": "创业板",
+      "shares_100m_rounded": "626.5",
+      "share_change_100m_rounded": "-1.3",
+      "nav_cny": "2.3759",
+      "net_100m_cny_rounded": "-3.1"
+    },
+    "512500": {
+      "group": "中证500",
+      "shares_100m_rounded": "21.4",
+      "share_change_100m_rounded": "0.76",
+      "nav_cny": "3.7392",
+      "net_100m_cny_rounded": "2.8"
+    },
+    "159352": {
+      "group": "中证A500",
+      "shares_100m_rounded": "300.1",
+      "share_change_100m_rounded": "-2.4",
+      "nav_cny": "1.0804",
+      "net_100m_cny_rounded": "-2.6"
+    },
+    "159629": {
+      "group": "中证1000",
+      "shares_100m_rounded": "10.8",
+      "share_change_100m_rounded": "0.94",
+      "nav_cny": "2.6013",
+      "net_100m_cny_rounded": "2.4"
+    },
+    "563360": {
+      "group": "中证A500",
+      "shares_100m_rounded": "372.3",
+      "share_change_100m_rounded": "-2.22",
+      "nav_cny": "1.0931",
+      "net_100m_cny_rounded": "-2.4"
+    },
+    "159949": {
+      "group": "创业板50",
+      "shares_100m_rounded": "257.5",
+      "share_change_100m_rounded": "-2.12",
+      "nav_cny": "1.0461",
+      "net_100m_cny_rounded": "-2.2"
+    },
+    "159952": {
+      "group": "创业板",
+      "shares_100m_rounded": "167.6",
+      "share_change_100m_rounded": "-1.445",
+      "nav_cny": "1.4424",
+      "net_100m_cny_rounded": "-2.1"
+    },
+    "159361": {
+      "group": "中证A500",
+      "shares_100m_rounded": "247.6",
+      "share_change_100m_rounded": "-2.01",
+      "nav_cny": "1.0566",
+      "net_100m_cny_rounded": "-2.1"
+    },
+    "159633": {
+      "group": "中证1000",
+      "shares_100m_rounded": "15.0",
+      "share_change_100m_rounded": "0.76",
+      "nav_cny": "2.6657",
+      "net_100m_cny_rounded": "2.0"
+    },
+    "159919": {
+      "group": "沪深300",
+      "shares_100m_rounded": "213.4",
+      "share_change_100m_rounded": "0.432",
+      "nav_cny": "4.249",
+      "net_100m_cny_rounded": "1.8"
+    },
+    "159351": {
+      "group": "中证A500",
+      "shares_100m_rounded": "83.1",
+      "share_change_100m_rounded": "-1.35",
+      "nav_cny": "1.0273",
+      "net_100m_cny_rounded": "-1.4"
+    },
+    "512050": {
+      "group": "中证A500",
+      "shares_100m_rounded": "172.7",
+      "share_change_100m_rounded": "0.9",
+      "nav_cny": "1.0321",
+      "net_100m_cny_rounded": "0.9"
+    },
+    "588050": {
+      "group": "科创板50",
+      "shares_100m_rounded": "67.8",
+      "share_change_100m_rounded": "-0.54",
+      "nav_cny": "1.3754",
+      "net_100m_cny_rounded": "-0.7"
+    },
+    "510330": {
+      "group": "沪深300",
+      "shares_100m_rounded": "234.6",
+      "share_change_100m_rounded": "-0.153",
+      "nav_cny": "4.2456",
+      "net_100m_cny_rounded": "-0.6"
+    },
+    "159977": {
+      "group": "创业板",
+      "shares_100m_rounded": "69.8",
+      "share_change_100m_rounded": "0.4",
+      "nav_cny": "1.2327",
+      "net_100m_cny_rounded": "0.5"
+    },
+    "159901": {
+      "group": "深证100",
+      "shares_100m_rounded": "12.1",
+      "share_change_100m_rounded": "0.168",
+      "nav_cny": "2.7344",
+      "net_100m_cny_rounded": "0.5"
+    },
+    "515800": {
+      "group": "中证800",
+      "shares_100m_rounded": "54.0",
+      "share_change_100m_rounded": "-0.405",
+      "nav_cny": "1.1121",
+      "net_100m_cny_rounded": "-0.5"
+    },
+    "588000": {
+      "group": "科创板50",
+      "shares_100m_rounded": "1057.6",
+      "share_change_100m_rounded": "-0.3",
+      "nav_cny": "1.4199",
+      "net_100m_cny_rounded": "-0.4"
+    },
+    "563800": {
+      "group": "中证A500",
+      "shares_100m_rounded": "113.0",
+      "share_change_100m_rounded": "0.27",
+      "nav_cny": "1.0352",
+      "net_100m_cny_rounded": "0.3"
+    },
+    "159338": {
+      "group": "中证A500",
+      "shares_100m_rounded": "254.1",
+      "share_change_100m_rounded": "-0.24",
+      "nav_cny": "1.035",
+      "net_100m_cny_rounded": "-0.2"
+    },
+    "510100": {
+      "group": "上证50",
+      "shares_100m_rounded": "9.0",
+      "share_change_100m_rounded": "-0.027",
+      "nav_cny": "2.8597",
+      "net_100m_cny_rounded": "-0.1"
+    },
+    "563220": {
+      "group": "中证A500",
+      "shares_100m_rounded": "75.7",
+      "share_change_100m_rounded": "-0.12",
+      "nav_cny": "1.079",
+      "net_100m_cny_rounded": "-0.1"
+    },
+    "560050": {
+      "group": "MSCI中国A50",
+      "shares_100m_rounded": "20.9",
+      "share_change_100m_rounded": "0.075",
+      "nav_cny": "0.9199",
+      "net_100m_cny_rounded": "0.1"
+    },
+    "515330": {
+      "group": "沪深300",
+      "shares_100m_rounded": "100.9",
+      "share_change_100m_rounded": "0.0",
+      "nav_cny": "1.1686",
+      "net_100m_cny_rounded": "0.0"
+    },
+    "510050": {
+      "group": "上证50",
+      "shares_100m_rounded": "250.1",
+      "share_change_100m_rounded": "0.009",
+      "nav_cny": "2.8483",
+      "net_100m_cny_rounded": "0.0"
+    },
+    "510180": {
+      "group": "上证180",
+      "shares_100m_rounded": "44.7",
+      "share_change_100m_rounded": "-0.005",
+      "nav_cny": "3.6717",
+      "net_100m_cny_rounded": "-0.0"
+    },
+    "510230": {
+      "group": "上证180金融",
+      "shares_100m_rounded": "5.6",
+      "share_change_100m_rounded": "-0.01",
+      "nav_cny": "1.3521",
+      "net_100m_cny_rounded": "-0.0"
+    }
+  },
+  "per_fund_official_dates_verified": false,
+  "investor_identity_attributable": false,
+  "trade_authorized": false,
+  "broker_orders": [],
+  "source_attempt_errors": [],
+  "snapshot_sha256": "7740c6c7d14cd4aae98336f177af70d8caf1c1c9d9eb1ccc7a2133df129abe73"
+}
