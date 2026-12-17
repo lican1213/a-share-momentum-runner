@@ -12,6 +12,11 @@ Source-backed **captured observations**, not broker fills. Latest failed attempt
 
 | Source class | Trade/record date | Run ID | Recorded status | Evidence |
 | --- | --- | --- | --- | --- |
+| V5 independent horizon path | 2026-12-17 | 49969740127-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_left_outcomes_v5/2026-12-17/49969740127-a1.json) |
+| V5 continuous paper ledger | 2026-12-17 | 49969740127-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_paper_accounts_v5/2026-12-17/49969740127-a1.json) |
+| V5 dated event router | 2026-12-17 | 49969662676-a1 | ALREADY_FROZEN_FOR_SESSION | [JSON](../../records/national_team_router/2026-12-17/49969662676-a1.json) |
+| Official policy source observations | 2026-12-17 | 49969662676-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_policy/2026-12-17/49969662676-a1.json) |
+| V3 dated market and four-ETF replay | 2026-12-17 | 49969567067-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_v3/2026-12-17/49969567067-a1.json) |
 | ETF source attempts | 2026-12-17 | 49968712238 | SHARES_NAV_HISTORY_OBSERVED_NOT_PIT_HISTORICAL_SIGNALS | [JSON](../../records/national_team_etf/2026-12-17/49968712238-a1.json) |
 | Four-fund merged funding | 2026-12-17 | 49968712238 | PARTIAL_LATEST_WITH_PRIOR_FULL_FOUR_FACTOR | [JSON](../../records/national_team_merged/2026-12-17/49968712238-a1.json) |
 | CSI300 stock research watches | 2026-12-16 | 49968712238 | STOCK_LIQUIDITY_READY_V3_PROXY_ONLY | [JSON](../../records/national_team_watch/2026-12-17/49968712238-a1.json) |
