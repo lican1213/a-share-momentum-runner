@@ -2,8 +2,12 @@
 id: MOC-WIKI
 type: moc
 status: maintained
-updated: 2026-12-12
+updated: 2026-12-13
 ---
+
+## 2026-12-13　[EXP-0020 追涨退出对照](experiments/EXP-0020-momentum-exits.md)
+
+查阅四组退出规则、共同基准和离线复现命令。
 
 ## 2026-12-12　[EXP-0019 开盘可用仓位复核](experiments/EXP-0019-opening-capacity.md)
 

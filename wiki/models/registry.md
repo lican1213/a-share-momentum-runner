@@ -2,8 +2,12 @@
 id: MODEL-REGISTRY
 type: model-registry
 status: maintained
-updated: 2026-12-12
+updated: 2026-12-13
 ---
+
+## 2026-12-13　[EXP-0020 追涨退出对照](../experiments/EXP-0020-momentum-exits.md)
+
+独立离线实验，沿用 EXP-0019 开盘约束，仅比较 EXP-0017 追涨组退出方式。
 
 ## 2026-12-12　[EXP-0019 开盘可用仓位复核](../experiments/EXP-0019-opening-capacity.md)
 
