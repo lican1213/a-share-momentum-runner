@@ -10,7 +10,7 @@ updated: 2026-12-18
 
 **主线：法定主体低频披露与四沪深300ETF高频资金代理分开 → V3资金观察 → V5四组纸面账户与同额510300对照；旧S1/S2仅历史。**
 
-- 最新ETF源采集尝试：[run 50085210530](../../records/national_team_etf/2026-12-17/50085210530-a1.json)；状态 `PRIOR_FULL_FOUR_AND_LATEST_PARTIAL_OBSERVED`；日期 2026-12-17。
+- 最新ETF源采集尝试：[run 50212105155](../../records/national_team_etf/2026-12-18/50212105155-a1.json)；状态 `FOUR_ETF_FACTOR_OBSERVED_AFTER_CAPTURE_NOT_HISTORICAL_PIT`；日期 2026-12-18。
 **通知取证入口：原始业务ID（不是已通知回执）**
 - 独立冻结意向仅证明纸面计划，不是账户执行；比较原始业务ID后才判断是否为新B类事件。
 - VERIFIED_FREEZE_INTENT 2026-12-16；首次归档 2026-12-17T03:11:14.937702+08:00；拟执行 2026-12-17；ID 2026-12-16:DEEP_DIP:000725, 2026-12-16:DEEP_DIP:600016, 2026-12-16:R_BOUNCE:002050, 2026-12-16:R_BOUNCE:002241, 2026-12-16:SHALLOW_DIP:000725, 2026-12-16:SHALLOW_DIP:600016；[原件](../../records/national_team_left_entry_v5/2026-12-17/49879928707-a1.json)。
@@ -87,7 +87,7 @@ updated: 2026-12-18
 - 最近四ETF独立V2前瞻选股：[run 41027617348-a1-v2](../../records/national_team_strategy/2026-10-30/41027617348-a1-v2.json)；状态 `FROZEN_PROSPECTIVE_RESEARCH`；日期 2026-10-30。
 - V2真实首次可得时刻：2026-10-30T16:36:55.609229+08:00，底层四ETF资金日：2026-10-29；S1资金/成交额研究组 **601825, 600000, 601229, 600519, 601166**；S2独立价格确认研究组 **002714, 600660, 002422, 688111, 601318**。
 - V2仅以资金为择时触发（CSI300代理权重跨ETF相同，不能辨识逐股票实际买盘）；5/10/20日净超额收益待未来真实行情成熟；旧V1组合不可替换初始冻结股单。
-- 最近PCF采集尝试：[run 50085210530](../../records/national_team_pcf/2026-12-17/50085210530-a1.json)；状态 `SSE_PCF_FETCHED_BUT_NOT_VERIFIED`；日期 2026-12-17。
+- 最近PCF采集尝试：[run 50212105155](../../records/national_team_pcf/2026-12-18/50212105155-a1.json)；状态 `SSE_PCF_FETCHED_BUT_NOT_VERIFIED`；日期 2026-12-18。
 - 最近纸面事件冻结：[run 41369083901-a1](../../records/national_team_events/2026-11-02/41369083901-a1.json)；状态 `ALL_EVENTS_DUPLICATE_PREVIOUSLY_FROZEN`；日期 2026-11-02。
 - 最近纸面收益观察：[run 41369083901-a1](../../records/national_team_paper/2026-11-02/41369083901-a1.json)；状态 `PAPER_EVALUATION_ATTEMPTED`；日期 2026-11-02。
 - 最近独立实跑红队审计：[run 41369083901-a1](../../records/national_team_audits/2026-11-02/41369083901-a1.json)；状态 `RESEARCH_DATA_AUDIT_PASS`；日期 2026-11-02。

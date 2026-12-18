@@ -10,7 +10,7 @@ updated: 2026-12-18
 
 **主线：法定主体低频披露与四沪深300ETF高频资金代理分开 → V3资金观察 → V5四组纸面账户与同额510300对照；旧S1/S2仅历史。**
 
-- 最新ETF源采集尝试：[run 50085210530](../../records/national_team_etf/2026-12-17/50085210530-a1.json)；状态 `PRIOR_FULL_FOUR_AND_LATEST_PARTIAL_OBSERVED`；日期 2026-12-17。
+- 最新ETF源采集尝试：[run 50212105155](../../records/national_team_etf/2026-12-18/50212105155-a1.json)；状态 `FOUR_ETF_FACTOR_OBSERVED_AFTER_CAPTURE_NOT_HISTORICAL_PIT`；日期 2026-12-18。
 **通知取证入口：原始业务ID（不是已通知回执）**
 - 独立冻结意向仅证明纸面计划，不是账户执行；比较原始业务ID后才判断是否为新B类事件。
 - VERIFIED_FREEZE_INTENT 2026-12-16；首次归档 2026-12-17T03:11:14.937702+08:00；拟执行 2026-12-17；ID 2026-12-16:DEEP_DIP:000725, 2026-12-16:DEEP_DIP:600016, 2026-12-16:R_BOUNCE:002050, 2026-12-16:R_BOUNCE:002241, 2026-12-16:SHALLOW_DIP:000725, 2026-12-16:SHALLOW_DIP:600016；[原件](../../records/national_team_left_entry_v5/2026-12-17/49879928707-a1.json)。
