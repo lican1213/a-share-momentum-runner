@@ -1,0 +1,9 @@
+{
+  "status": "WATCHLIST_BUILD_UNAVAILABLE",
+  "errors": [
+    "ValueError:no paired dated shares and NAV; cannot map investment exposure"
+  ],
+  "input_etf_record": "records/national_team_merged/2026-12-18/50212105155-a1.json",
+  "capture_time": "2026-12-18T10:48:57.201773+08:00",
+  "no_broker_orders": true
+}
