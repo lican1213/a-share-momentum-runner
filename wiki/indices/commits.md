@@ -2,7 +2,7 @@
 id: GENERATED-COMMITS
 type: log
 status: maintained
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 # 全部Git提交历史（自动索引）
 
@@ -12,6 +12,8 @@ This file lists **every commit available in this checkout**, not merely curated 
 
 | Date | Commit | Author | Change |
 | --- | --- | --- | --- |
+| 2026-12-21 | [ced4686910](https://github.com/lican1213/a-share-momentum-runner/commit/ced4686910fe946489a1c819f8524719b8f74865) | github-actions[bot] | data: archive actual ETF provider attempt 50863910758 [skip ci] |
+| 2026-12-21 | [4d9dda0e75](https://github.com/lican1213/a-share-momentum-runner/commit/4d9dda0e7590b4fb624a47ea3848b2f6184c83e5) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-12-21 | [c93b7412d7](https://github.com/lican1213/a-share-momentum-runner/commit/c93b7412d71cb39500608312949f459a6cbd4ae5) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 50750442579 [skip ci] |
 | 2026-12-21 | [4756fe7762](https://github.com/lican1213/a-share-momentum-runner/commit/4756fe77622b85b5637fc2e7936d1e8d6e568b28) | github-actions[bot] | records(exp0012): route event and append paper evidence 50750118222 [skip ci] |
 | 2026-12-21 | [4414aa7c02](https://github.com/lican1213/a-share-momentum-runner/commit/4414aa7c028070359b32bea29ca46db4bec025ac) | github-actions[bot] | records(v3): append source-hashed four-ETF replay 50749958259-a1 |
