@@ -2,7 +2,7 @@
 id: COMPILED-BRIEFING
 type: overview
 status: maintained
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # 国家队资金→成分股研究 Agent 最新证据简报
 
@@ -10,7 +10,7 @@ updated: 2026-12-22
 
 **主线：法定主体低频披露与四沪深300ETF高频资金代理分开 → V3资金观察 → V5四组纸面账户与同额510300对照；旧S1/S2仅历史。**
 
-- 最新ETF源采集尝试：[run 51000691659](../../records/national_team_etf/2026-12-22/51000691659-a1.json)；状态 `FOUR_ETF_FACTOR_OBSERVED_AFTER_CAPTURE_NOT_HISTORICAL_PIT`；日期 2026-12-22。
+- 最新ETF源采集尝试：[run 51102663867](../../records/national_team_etf/2026-12-22/51102663867-a1.json)；状态 `PRIOR_FULL_FOUR_AND_LATEST_PARTIAL_OBSERVED`；日期 2026-12-22。
 **通知取证入口：原始业务ID（不是已通知回执）**
 - 独立冻结意向仅证明纸面计划，不是账户执行；比较原始业务ID后才判断是否为新B类事件。
 - VERIFIED_FREEZE_INTENT 2026-12-21；首次归档 2026-12-22T02:07:45.539227+08:00；拟执行 2026-12-22；ID 2026-12-21:DEEP_DIP:600050, 2026-12-21:DEEP_DIP:601166, 2026-12-21:R_BOUNCE:002241, 2026-12-21:R_BOUNCE:300433, 2026-12-21:SHALLOW_DIP:600905, 2026-12-21:SHALLOW_DIP:601995；[原件](../../records/national_team_left_entry_v5/2026-12-22/50864950731-a1.json)。
@@ -47,8 +47,8 @@ updated: 2026-12-22
 - 最近完整四ETF份额/NAV研究归档：[run 50085210530](../../records/national_team_merged/2026-12-17/50085210530-a1.json)；状态 `PARTIAL_LATEST_WITH_PRIOR_FULL_FOUR_FACTOR`；日期 2026-12-17。
 - 最近完整基金资金研究日：**2026-12-15**；合计当日净份额×NAV代理 **527584500.000000 元**；这不是汇金个人账户当日买入。
 - 最近完整5日资金强度：**0.003322724545756264363873166444**；基金NAV尚需发行人原件复核、份额拆并需独立验证；极值应标异常而非直接买点。
-- 最新部分资金：[原件](../../records/national_team_merged/2026-12-22/51000691659-a1.json)；交易日区间 ['2026-12-18', '2026-12-21']；覆盖 3/4；净份额×NAV代理 3630646620.000000 元；不得补成四只完整资金或归因于汇金。
-- 最近真实指数权重代理股票观察名单：[run 51000691659](../../records/national_team_watch/2026-12-22/51000691659-a1.json)；状态 `INDEX_PROXY_RESEARCH_WATCHLIST`；日期 2026-12-21。
+- 最新部分资金：[原件](../../records/national_team_merged/2026-12-22/51102663867-a1.json)；交易日区间 ['2026-12-21', '2026-12-22']；覆盖 3/4；净份额×NAV代理 12117381570.000000 元；不得补成四只完整资金或归因于汇金。
+- 最近真实指数权重代理股票观察名单：[run 51102663867](../../records/national_team_watch/2026-12-22/51102663867-a1.json)；状态 `INDEX_PROXY_RESEARCH_WATCHLIST`；日期 2026-12-22。
 - 最新实测股票样本数：**150**；指数权重覆盖约 **0.82899**；指数权重非ETF真实PCF，且未证明个股跟随收益。
 
 **当前研究执行主线：V3资金 → V5路由 → 连续模拟盘；旧V2/A2/B仅历史归档。**
@@ -85,7 +85,7 @@ updated: 2026-12-22
 - 最近四ETF独立V2前瞻选股：[run 41027617348-a1-v2](../../records/national_team_strategy/2026-10-30/41027617348-a1-v2.json)；状态 `FROZEN_PROSPECTIVE_RESEARCH`；日期 2026-10-30。
 - V2真实首次可得时刻：2026-10-30T16:36:55.609229+08:00，底层四ETF资金日：2026-10-29；S1资金/成交额研究组 **601825, 600000, 601229, 600519, 601166**；S2独立价格确认研究组 **002714, 600660, 002422, 688111, 601318**。
 - V2仅以资金为择时触发（CSI300代理权重跨ETF相同，不能辨识逐股票实际买盘）；5/10/20日净超额收益待未来真实行情成熟；旧V1组合不可替换初始冻结股单。
-- 最近PCF采集尝试：[run 51000691659](../../records/national_team_pcf/2026-12-22/51000691659-a1.json)；状态 `SSE_PCF_FETCHED_BUT_NOT_VERIFIED`；日期 2026-12-22。
+- 最近PCF采集尝试：[run 51102663867](../../records/national_team_pcf/2026-12-23/51102663867-a1.json)；状态 `SSE_PCF_FETCHED_BUT_NOT_VERIFIED`；日期 2026-12-23。
 - 最近纸面事件冻结：[run 41369083901-a1](../../records/national_team_events/2026-11-02/41369083901-a1.json)；状态 `ALL_EVENTS_DUPLICATE_PREVIOUSLY_FROZEN`；日期 2026-11-02。
 - 最近纸面收益观察：[run 41369083901-a1](../../records/national_team_paper/2026-11-02/41369083901-a1.json)；状态 `PAPER_EVALUATION_ATTEMPTED`；日期 2026-11-02。
 - 最近独立实跑红队审计：[run 41369083901-a1](../../records/national_team_audits/2026-11-02/41369083901-a1.json)；状态 `RESEARCH_DATA_AUDIT_PASS`；日期 2026-11-02。
