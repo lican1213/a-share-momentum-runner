@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "version": "NT_EVENT_ROUTER_V5",
+  "experiment_id": "EXP-0012",
+  "observed_at": "2026-12-24T23:53:53.570235+08:00",
+  "event_id": "ETF4_DOWNFLOW_2026-12-24",
+  "signal_session": "2026-12-24",
+  "signal_age_calendar_days": 0,
+  "latest_index_session": "2026-12-24",
+  "funding_lags_index": false,
+  "status": "NEW_FUNDING_EVENT",
+  "four_etfs": [
+    "510300",
+    "510310",
+    "510330",
+    "159919"
+  ],
+  "v3_path": "records/national_team_v3/2026-12-24/51618884887-a1.json",
+  "watch_path": "records/national_team_watch/2026-12-24/51617849304-a1.json",
+  "selected_policy": "SHALLOW_DIP",
+  "strategy_experiment_id": "EXP-0017",
+  "funding_stage": "STANDARD",
+  "feedback": {
+    "paired_10d_events": 3,
+    "feedback_source": {
+      "latest_outcomes_snapshot_sha256": "3faa4badd3950480e0a493d5223c215420a00f199b68e69b0e6169ec7b76382e",
+      "latest_outcomes_run_id": "51536435781",
+      "latest_outcomes_capture_time": "2026-12-24T15:33:04.374627+08:00",
+      "integrity": "MATCHED"
+    },
+    "exp0017_cohort": {
+      "EARLY_ENTRY": {
+        "3": {
+          "eligible_clusters": 3,
+          "matured_clusters": 2,
+          "mean_excess_s0": "0.001920831661500000000000000000",
+          "positive_clusters": 2,
+          "distinct_paired_vs_shallow_clusters": 2,
+          "mean_excess_difference_vs_shallow": "0.004063851480291666666666666666"
+        },
+        "10": {
+          "eligible_clusters": 3,
+          "matured_clusters": 2,
+          "mean_excess_s0": "-0.001885881363166666666666666666",
+          "positive_clusters": 1,
+          "distinct_paired_vs_shallow_clusters": 2,
+          "mean_excess_difference_vs_shallow": "0.001472223942291666666666666666"
+        }
+      },
+      "R_BOUNCE": {
+        "3": {
+          "eligible_clusters": 3,
+          "matured_clusters": 2,
+          "mean_excess_s0": "0.00007046120070833333333333333325",
+          "positive_clusters": 1,
+          "distinct_paired_vs_shallow_clusters": 2,
+          "mean_excess_difference_vs_shallow": "0.002213481019500000000000000000"
+        },
+        "10": {
+          "eligible_clusters": 3,
+          "matured_clusters": 2,
+          "mean_excess_s0": "-0.005613808575958333333333333335",
+          "positive_clusters": 0,
+          "distinct_paired_vs_shallow_clusters": 2,
+          "mean_excess_difference_vs_shallow": "-0.002255703270500000000000000000"
+        }
+      }
+    },
+    "indistinguishable_left_clusters": 0,
+    "mean_10d_excess_s0": {
+      "SHALLOW_DIP": "-0.002857120052055555555555555556",
+      "DEEP_DIP": "0.0002887357178055555555555555557"
+    },
+    "selected_policy": "SHALLOW_DIP",
+    "right_side_reference": {
+      "paired_10d_clusters": 2,
+      "mean_R_minus_SHALLOW_excess_s0": "0.002060973741625000000000000001",
+      "not_used_to_gate_left_side_research": true
+    },
+    "policy_rule": "8 distinct event clusters with paired 10d outcomes; DEEP_DIP +0.2pct",
+    "not_a_calibrated_profit_probability": true
+  },
+  "feedback_source_outcomes_snapshot_sha256": "3faa4badd3950480e0a493d5223c215420a00f199b68e69b0e6169ec7b76382e",
+  "feedback_source_outcomes_run_id": "51536435781",
+  "funding": {
+    "net_creation_1d_cny_proxy": 3117002087.8319693,
+    "net_creation_5d_cny_proxy": 42898993697.83197,
+    "ordinary_float_coverage_ratio": null,
+    "ratio_status": "DENOMINATOR_MISSING",
+    "index_ret5": -0.01578944731925036,
+    "funding_basis": "SHARE_PROXY",
+    "early_proxy_trigger": false,
+    "exchange_shares_complete": false,
+    "exchange_nav_complete": false,
+    "latest_session_evidence_missing": false,
+    "share_proxy_not_state_account_trade": true
+  },
+  "policy_overlay": {
+    "experiment_id": "EXP-0015",
+    "status": "ETF_FLOW_WITHOUT_POLICY_MATCH",
+    "source_health": "OK",
+    "snapshot_sha256": "689f4a3ddf14454e68789adadcb436dfe108478e98c38c7ef8fb9281a281568e",
+    "support_count": 0,
+    "matched_funding_event_ids": [],
+    "recent_event_ids": [],
+    "top_events": [],
+    "changes_admission": false,
+    "trade_authorized": false,
+    "not_a_policy_implied_etf_purchase": true
+  },
+  "dispatcher": "FREEZE_LEFT_SIDE_RESEARCH",
+  "trade_authorized": false,
+  "broker_orders": [],
+  "github_run_id": "51619019478",
+  "github_source_commit": "dcc8184c98a0c0084d24b913d1f3ab2ae5ebf1d0",
+  "snapshot_sha256": "e4775da544502ac4d78e9a2e15b61a2a1b1c2b0ba8dc269a801df7da66427f23"
+}
