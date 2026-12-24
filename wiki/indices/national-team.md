@@ -12,8 +12,13 @@ Source-backed **captured observations**, not broker fills. Latest failed attempt
 
 | Source class | Trade/record date | Run ID | Recorded status | Evidence |
 | --- | --- | --- | --- | --- |
+| V5 independent horizon path | 2026-12-25 | 51626619215-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_left_outcomes_v5/2026-12-25/51626619215-a1.json) |
+| V5 continuous paper ledger | 2026-12-25 | 51626619215-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_paper_accounts_v5/2026-12-25/51626619215-a1.json) |
+| V5 dated event router | 2026-12-25 | 51626507548-a1 | ALREADY_FROZEN_FOR_SESSION | [JSON](../../records/national_team_router/2026-12-25/51626507548-a1.json) |
+| Official policy source observations | 2026-12-25 | 51626507548-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_policy/2026-12-25/51626507548-a1.json) |
 | V5 independent horizon path | 2026-12-24 | 51619841844-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_left_outcomes_v5/2026-12-25/51619841844-a1.json) |
 | V5 continuous paper ledger | 2026-12-24 | 51619841844-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_paper_accounts_v5/2026-12-25/51619841844-a1.json) |
+| V3 dated market and four-ETF replay | 2026-12-24 | 51626351227-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_v3/2026-12-24/51626351227-a1.json) |
 | V5 dated event router | 2026-12-24 | 51619019478-a1 | NEW_FUNDING_EVENT | [JSON](../../records/national_team_router/2026-12-24/51619019478-a1.json) |
 | V5 prospective frozen intents | 2026-12-24 | 51619019478-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_left_entry_v5/2026-12-24/51619019478-a1.json) |
 | Official policy source observations | 2026-12-24 | 51619019478-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_policy/2026-12-24/51619019478-a1.json) |
