@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "experiment_id": "EXP-0015",
+  "version": "NT_OFFICIAL_POLICY_OVERLAY",
+  "captured_at_bj": "2026-12-26T01:07:20.528371+08:00",
+  "sources": [
+    {
+      "source": "PBC_RSS",
+      "tier": "T1_OFFICIAL",
+      "status": "OK",
+      "fetched": 6,
+      "relevant": 0,
+      "error": null
+    },
+    {
+      "source": "CSRC_NEWS",
+      "tier": "T1_OFFICIAL",
+      "status": "OK",
+      "fetched": 20,
+      "relevant": 1,
+      "error": null
+    },
+    {
+      "source": "GOV_POLICY",
+      "tier": "T1_OFFICIAL",
+      "status": "OK",
+      "fetched": 30,
+      "relevant": 0,
+      "error": null
+    }
+  ],
+  "source_health": "OK",
+  "events": [
+    {
+      "event_id": "POL_4e349f471c4e8cdd",
+      "title": "中国证监会就资本市场改革发展稳定相关工作与中国人民银行、国务院国资委、金融监管总局等交流",
+      "published_date": "2026-12-25",
+      "published_at_bj": "2026-12-25T19:10:26+08:00",
+      "publication_precision": "TIMESTAMP",
+      "first_observed_at_bj": "2026-12-26T00:42:10.565137+08:00",
+      "policy_type": "CAPITAL_MARKET_SUPPORT",
+      "direction": "SUPPORT",
+      "strength": 2,
+      "url": "https://www.csrc.gov.cn/csrc/c100028/c7680206/content.shtml",
+      "sources": [
+        "CSRC_NEWS"
+      ],
+      "evidence_urls": [
+        "https://www.csrc.gov.cn/csrc/c100028/c7680206/content.shtml"
+      ]
+    }
+  ],
+  "source_tier": "T1_OFFICIAL",
+  "no_broker_orders": true,
+  "snapshot_sha256": "4772af937b173ce8f1258fd82bcca58cfe7438a6ca64561a13aefa410d2cf1cc"
+}
