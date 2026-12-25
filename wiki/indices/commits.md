@@ -12,6 +12,8 @@ This file lists **every commit available in this checkout**, not merely curated 
 
 | Date | Commit | Author | Change |
 | --- | --- | --- | --- |
+| 2026-12-25 | [4dfc33c6ea](https://github.com/lican1213/a-share-momentum-runner/commit/4dfc33c6ea864efc1260805cb7845afa56ff24e1) | github-actions[bot] | data: archive actual ETF provider attempt 51748772650 [skip ci] |
+| 2026-12-25 | [b79bc39717](https://github.com/lican1213/a-share-momentum-runner/commit/b79bc39717551a77e7d665d4dfb42eb649422ff1) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2026-12-25 | [a8c8bcaae9](https://github.com/lican1213/a-share-momentum-runner/commit/a8c8bcaae9843aa0526434ae2b8828e4c0f8f641) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 51718079084 [skip ci] |
 | 2026-12-25 | [9c239000d3](https://github.com/lican1213/a-share-momentum-runner/commit/9c239000d3a4cdfa9880e4af740af6a93c1b9d19) | github-actions[bot] | records(exp0012): route event and append paper evidence 51717791523 [skip ci] |
 | 2026-12-25 | [e321f22b3b](https://github.com/lican1213/a-share-momentum-runner/commit/e321f22b3b75dd1df071d2c1a093339ec73d3848) | github-actions[bot] | records(v3): append source-hashed four-ETF replay 51717682518-a1 |
