@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "status": "SOURCE_UNAVAILABLE",
+  "basket": "SHADOW35_20261126_V1",
+  "first_observed_at": "2026-12-30T00:39:17.850957+08:00",
+  "error_type": "ValueError",
+  "source_attempt_errors": [],
+  "source_commit": "f084c42dfebeac62f9caffc9b9f1ef5518221bf5",
+  "trade_authorized": false,
+  "broker_orders": [],
+  "snapshot_sha256": "32efcaee3f39524279611150b4183c17e035d6bf1e6dea9f67565c643bef23e6"
+}
