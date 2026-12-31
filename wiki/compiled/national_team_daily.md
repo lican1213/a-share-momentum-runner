@@ -2,7 +2,7 @@
 id: NT-COMPILED-DAILY
 type: compiled
 status: maintained
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 # 国家队相关ETF资金与V5模拟盘观察简报
 
@@ -10,7 +10,7 @@ updated: 2026-12-31
 
 **主线：法定主体低频披露与四沪深300ETF高频资金代理分开 → V3资金观察 → V5四组纸面账户与同额510300对照；旧S1/S2仅历史。**
 
-- 最新ETF源采集尝试：[run 52926977374](../../records/national_team_etf/2026-12-31/52926977374-a1.json)；状态 `FOUR_ETF_FACTOR_OBSERVED_AFTER_CAPTURE_NOT_HISTORICAL_PIT`；日期 2026-12-31。
+- 最新ETF源采集尝试：[run 53000119919](../../records/national_team_etf/2027-01-01/53000119919-a1.json)；状态 `SHARES_NAV_HISTORY_OBSERVED_NOT_PIT_HISTORICAL_SIGNALS`；日期 2027-01-01。
 **通知取证入口：原始业务ID（不是已通知回执）**
 - 独立冻结意向仅证明纸面计划，不是账户执行；比较原始业务ID后才判断是否为新B类事件。
 - VERIFIED_FREEZE_INTENT 2026-12-28；首次归档 2026-12-29T03:23:09.412387+08:00；拟执行 2026-12-29；ID 2026-12-28:DEEP_DIP:000338, 2026-12-28:DEEP_DIP:600089, 2026-12-28:R_BOUNCE:000425, 2026-12-28:R_BOUNCE:600111, 2026-12-28:SHALLOW_DIP:600019, 2026-12-28:SHALLOW_DIP:600905；[原件](../../records/national_team_left_entry_v5/2026-12-29/52367264958-a1.json)。
@@ -52,7 +52,6 @@ updated: 2026-12-31
 - 最近完整四ETF份额/NAV研究归档：[run 52926977374](../../records/national_team_merged/2026-12-31/52926977374-a1.json)；状态 `FULL_FOUR_ETF_SHARES_NAV_OBSERVED_RESEARCH`；日期 2026-12-31。
 - 最近完整基金资金研究日：**2026-12-30**；合计当日净份额×NAV代理 **956491380.000000 元**；这不是汇金个人账户当日买入。
 - 最近完整5日资金强度：**0.02370112580801464857374334719**；基金NAV尚需发行人原件复核、份额拆并需独立验证；极值应标异常而非直接买点。
-- 最新部分资金：[原件](../../records/national_team_merged/2026-12-31/52926977374-a1.json)；交易日区间 ['2026-12-29', '2026-12-30']；覆盖 3/4；净份额×NAV代理 459377280.000000 元；不得补成四只完整资金或归因于汇金。
 - 最近真实指数权重代理股票观察名单：[run 52926977374](../../records/national_team_watch/2026-12-31/52926977374-a1.json)；状态 `INDEX_PROXY_RESEARCH_WATCHLIST`；日期 2026-12-30。
 - 最新实测股票样本数：**150**；指数权重覆盖约 **0.82899**；指数权重非ETF真实PCF，且未证明个股跟随收益。
 
