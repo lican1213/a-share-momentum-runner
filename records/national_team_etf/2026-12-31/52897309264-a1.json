@@ -1,0 +1,670 @@
+{
+  "schema": 1,
+  "status": "FOUR_ETF_FACTOR_OBSERVED_AFTER_CAPTURE_NOT_HISTORICAL_PIT",
+  "run_id": "52897309264",
+  "run_attempt": "1",
+  "capture_time_beijing": "2026-12-31T11:55:31.597512+08:00",
+  "first_observed_no_earlier_than": "2026-12-31T11:56:04.601192+08:00",
+  "asof_requested": "2026-12-31",
+  "core_codes": [
+    "510300",
+    "510310",
+    "510330",
+    "159919"
+  ],
+  "unit": "raw_shares",
+  "sources": {
+    "SSE": {
+      "url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+      "api": "akshare.fund_etf_scale_sse",
+      "normalization": "AKShare already *10000 from official 10,000-share display"
+    },
+    "SZSE": {
+      "url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+      "api": "akshare.fund_scale_daily_szse",
+      "normalization": "AKShare output already raw shares"
+    },
+    "NAV": {
+      "url_template": "https://fundf10.eastmoney.com/jjjz_{code}.html",
+      "api": "akshare.fund_etf_fund_info_em",
+      "normalization": "CNY per fund share; may be unavailable"
+    }
+  },
+  "observations_by_date": {
+    "2026-12-17": {
+      "510300": {
+        "shares": "60721687700.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.0685",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510310": {
+        "shares": "33702044000.0",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "3.9537",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510330": {
+        "shares": "23444349800.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.2427",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "159919": {
+        "shares": "21338316600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981213+08:00",
+        "nav": "4.2462",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    },
+    "2026-12-18": {
+      "510300": {
+        "shares": "63490087700.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.0694",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510310": {
+        "shares": "33612944000.0",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "3.9546",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510330": {
+        "shares": "23404749800.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.2436",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "159919": {
+        "shares": "21312216600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981211+08:00",
+        "nav": "4.247",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    },
+    "2026-12-21": {
+      "510300": {
+        "shares": "64286587700.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.0663",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510310": {
+        "shares": "33696644000.0",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "3.9519",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510330": {
+        "shares": "23419149800.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.2406",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "159919": {
+        "shares": "21340116600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981210+08:00",
+        "nav": "4.2438",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    },
+    "2026-12-22": {
+      "510300": {
+        "shares": "67333987700.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.0348",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510310": {
+        "shares": "33657944000.0",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "3.9214",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510330": {
+        "shares": "23412849800.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.2079",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "159919": {
+        "shares": "21323016600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981208+08:00",
+        "nav": "4.2109",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    },
+    "2026-12-23": {
+      "510300": {
+        "shares": "67069387700.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.0072",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510310": {
+        "shares": "37401044000.0",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "3.8949",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510330": {
+        "shares": "23411049800.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.1793",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "159919": {
+        "shares": "21285216600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981206+08:00",
+        "nav": "4.1821",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    },
+    "2026-12-24": {
+      "510300": {
+        "shares": "67802887700.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.0073",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510310": {
+        "shares": "37464044000.0",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "3.8945",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510330": {
+        "shares": "23394849800.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.1794",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "159919": {
+        "shares": "21285216600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981204+08:00",
+        "nav": "4.182",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    },
+    "2026-12-25": {
+      "510300": {
+        "shares": "68146687700.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "3.9802",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510310": {
+        "shares": "37465844000.0",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "3.8684",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510330": {
+        "shares": "25222749800.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.1513",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "159919": {
+        "shares": "21251016600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981201+08:00",
+        "nav": "4.154",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    },
+    "2026-12-28": {
+      "510300": {
+        "shares": "68386087700.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "3.9771",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510310": {
+        "shares": "37846544000.0",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "3.8655",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510330": {
+        "shares": "25198449800.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.1481",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "159919": {
+        "shares": "21297816600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981199+08:00",
+        "nav": "4.0998",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    },
+    "2026-12-29": {
+      "510300": {
+        "shares": "68150287700.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "3.9895",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510310": {
+        "shares": "37832144000.0",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "3.8775",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510330": {
+        "shares": "25142649800.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.161",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "159919": {
+        "shares": "21314916600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981196+08:00",
+        "nav": "4.1125",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    },
+    "2026-12-30": {
+      "510300": {
+        "shares": "68241187700.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.0286",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510310": {
+        "shares": "37850144000.0",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "3.9159",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "510330": {
+        "shares": "25148049800.00",
+        "shares_source": "SSE_DIRECT",
+        "shares_source_url": "https://www.sse.com.cn/assortment/fund/etf/list/scale/",
+        "nav": "4.2021",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      },
+      "159919": {
+        "shares": "21434616600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981174+08:00",
+        "nav": "4.153",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    },
+    "2026-12-16": {
+      "159919": {
+        "shares": "21335616600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981215+08:00",
+        "nav": "4.249",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    },
+    "2026-12-15": {
+      "159919": {
+        "shares": "21292416600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981216+08:00",
+        "nav": "4.2443",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    },
+    "2026-12-14": {
+      "159919": {
+        "shares": "21291516600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981218+08:00",
+        "nav": "4.2516",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    },
+    "2026-12-11": {
+      "159919": {
+        "shares": "21314916600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981220+08:00",
+        "nav": "4.2424",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    },
+    "2026-12-10": {
+      "159919": {
+        "shares": "21302316600.00",
+        "shares_source": "SZSE_DATED_JSON",
+        "shares_source_url": "https://www.szse.cn/market/fund/volume/etf/index.html",
+        "first_observed_at": "2026-12-31T11:55:54.981221+08:00",
+        "nav": "4.2742",
+        "nav_source": "Eastmoney exchange fund NAV history"
+      }
+    }
+  },
+  "raw_input_hashes": {
+    "SZSE_LATEST_UNDATED": "82665423231a668d93bf8d3abccb30b0702675534a7934df9b936f2f02dbd62f",
+    "SSE_DIRECT:2026-12-17": "a10c50b53bc6cc3c79458aff02e45d4d0c1a4a63d0ef10f4551ddb435fb655a6",
+    "SSE_DIRECT:2026-12-18": "02e12a7d629f2b8950fd00a8e8971ceb45e7ec957767bb111e0368cd8f631712",
+    "SSE_DIRECT:2026-12-21": "6e78cf9ad14e85c394fdc69fc4655dc4d4b5d14164efbd05640d08701c9a9c0e",
+    "SSE_DIRECT:2026-12-22": "8152e5e9c3e1d7fd71820747e5254cc0428ebe1289b639c2f51aa80a11a91850",
+    "SSE_DIRECT:2026-12-23": "2ce9abf11f97dccb72e1df030976dc2bdf297a7da855edb59374646a160e647d",
+    "SSE_DIRECT:2026-12-24": "f41b9f0b7b514e5b63f0ef947d8128f267539bfc25ad02a0df17aeee661050f7",
+    "SSE_DIRECT:2026-12-25": "e3e032389ff5d402d2761d6b507d5bf48da83e686c13ba17224e67c6da8bbe47",
+    "SSE_DIRECT:2026-12-28": "24308f88a48f5c63a1e7e867901dcb22b185765f67d54360045d7de246aeff33",
+    "SSE_DIRECT:2026-12-29": "e241dc32c1e56a99b4814c56f70a3ee148a4b9ad6257bf8fb5a1110bc745aa3d",
+    "SSE_DIRECT:2026-12-30": "9f535f4ae981b625e7d9faa3a62cfd14465d3e4b3cdacc4751336372e052caf7",
+    "SSE_DIRECT:2026-12-31": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "SSE_AKSHARE:2026-12-31": "60b997b3e377620ed152beafcd24c6ee037c22a2f7f888b106223c53e98a6074",
+    "NAV:510300": "12c57ea9c50250d395aa59620492d4006ca89a656d83904c9ce650deda82378a",
+    "NAV:510310": "625e5874755f79d3cecda43c0297a575ea3b8a1dbf6c59bdd8bcd6359e609bd0",
+    "NAV:510330": "8640cba290d5e7a33596f777aae18f0b9c9e75c1ffc6107fd34bf9d2a2893b06",
+    "NAV:159919": "e62a02f005ad4c2e1ee138c007c6288b48104b1584811f7547bbd0fa038dd0f3"
+  },
+  "errors": [
+    "SZSE_DAILY:ConnectionError:('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+  ],
+  "availability_status": "historical data first captured NOW, not earlier public event timestamps",
+  "investor_identity": "UNATTRIBUTED_TO_HUIJIN_OR_ANY_OTHER_ENTITY",
+  "trade_signal_authorized": false,
+  "latest_undated_szse_snapshot": {
+    "fund_code": "159919",
+    "shares": "21434616676",
+    "first_observed_at": "2026-12-31T11:55:31.597512+08:00",
+    "observation_exchange_trading_date": null,
+    "cannot_calculate_daily_share_change": true,
+    "url": "https://fund.szse.cn/marketdata/fundslist/index.html",
+    "api": "akshare.fund_etf_scale_szse"
+  },
+  "SZSE_DATED_JSON": {
+    "count": 15,
+    "status": "OK",
+    "latest_dated_day": "2026-12-30",
+    "missing_recent_before_fallback": [
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "unit_conversion": "official current_size ten_thousand_shares x 10000"
+  },
+  "partial_SSE_three_only": {
+    "label": "SSE three ETF flow only, EXCLUDES Shenzhen 159919",
+    "period": [
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "same_day_NAV_weighted_flow_cny": "459377280.000000",
+    "per_etf_flow_cny": {
+      "510300": "366199740.000000",
+      "510310": "70486200.00000",
+      "510330": "22691340.000000"
+    },
+    "consecutive_exchange_sessions_verified": false,
+    "not_full_original_four_factor": true,
+    "not_proof_of_huijin_orders": true
+  },
+  "capture_completed_beijing": "2026-12-31T11:56:04.601192+08:00",
+  "dates_with_four_shares": [
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+  ],
+  "dates_with_four_shares_and_nav": [
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+  ],
+  "latest_complete_shares_date": "2026-12-30",
+  "last_two_complete_observation_dates": [
+    "2026-12-29",
+    "2026-12-30"
+  ],
+  "last_pair_share_changes": {
+    "510300": "90900000.00",
+    "510310": "18000000.0",
+    "510330": "5400000.00",
+    "159919": "119700000.00"
+  },
+  "last_pair_trading_day_consecutiveness_verified": false,
+  "factor_arithmetic_possible": true,
+  "funding_event": {
+    "status": "FULL_FOUR_ETF_SHARES_NAV_OBSERVED_RESEARCH",
+    "funds": [
+      "510300",
+      "510310",
+      "510330",
+      "159919"
+    ],
+    "asof": "2026-12-31",
+    "first_available_at": "2026-12-31T11:56:04.601192+08:00",
+    "provider_run_id": "52897309264",
+    "publication_time_policy": "historical observations first available after this capture",
+    "verified_consecutive_session_flow": true,
+    "series_kind": "ETF_NET_CREATION_PROXY_NOT_HUIJIN_ACCOUNT_ORDERS",
+    "history_sessions": [
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31"
+    ],
+    "complete_four_days": [
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "missing_by_day": {
+      "2026-12-10": [
+        "510300",
+        "510310",
+        "510330"
+      ],
+      "2026-12-11": [
+        "510300",
+        "510310",
+        "510330"
+      ],
+      "2026-12-14": [
+        "510300",
+        "510310",
+        "510330"
+      ],
+      "2026-12-15": [
+        "510300",
+        "510310",
+        "510330"
+      ],
+      "2026-12-16": [
+        "510300",
+        "510310",
+        "510330"
+      ]
+    },
+    "partial_funding": {
+      "period": [
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "funds": [
+        "510300",
+        "510310",
+        "510330"
+      ],
+      "net_creation_proxy_cny": "459377280.000000",
+      "per_fund_proxy_cny": {
+        "510300": "366199740.000000",
+        "510310": "70486200.00000",
+        "510330": "22691340.000000"
+      },
+      "fund_count_coverage": "3/4",
+      "market_session_adjacency_verified": true
+    },
+    "four_etf_factor": {
+      "indicator_version": "NT-CORE4-20261027-v1.0",
+      "basket_name": "core_csi300_four",
+      "codes": [
+        "510300",
+        "510310",
+        "510330",
+        "159919"
+      ],
+      "trade_date": "2026-12-30",
+      "prior_date": "2026-12-29",
+      "decision_cutoff": "2026-12-31T11:56:04.601192+08:00",
+      "unit_money": "CNY",
+      "fund_aum_cny": "617826410462.200000",
+      "aum_is_partially_estimated": true,
+      "shares_times_nav_estimate_cny": "617826410462.200000",
+      "ordinary_float_coverage_ratio": null,
+      "free_float_coverage_ratio": null,
+      "coverage_ratios_are_not_national_team_holdings": true,
+      "corporate_actions_explicitly_verified": false,
+      "corporate_action_unknown_dates_codes": [
+        "2026-12-23:159919",
+        "2026-12-23:510300",
+        "2026-12-23:510310",
+        "2026-12-23:510330",
+        "2026-12-24:159919",
+        "2026-12-24:510300",
+        "2026-12-24:510310",
+        "2026-12-24:510330",
+        "2026-12-25:159919",
+        "2026-12-25:510300",
+        "2026-12-25:510310",
+        "2026-12-25:510330",
+        "2026-12-28:159919",
+        "2026-12-28:510300",
+        "2026-12-28:510310",
+        "2026-12-28:510330",
+        "2026-12-29:159919",
+        "2026-12-29:510300",
+        "2026-12-29:510310",
+        "2026-12-29:510330",
+        "2026-12-30:159919",
+        "2026-12-30:510300",
+        "2026-12-30:510310",
+        "2026-12-30:510330"
+      ],
+      "daily_share_changes": {
+        "510300": "90900000.00",
+        "510310": "18000000.0",
+        "510330": "5400000.00",
+        "159919": "119700000.00"
+      },
+      "per_etf_daily_flow_proxy_cny": {
+        "510300": "366199740.000000",
+        "510310": "70486200.00000",
+        "510330": "22691340.000000",
+        "159919": "497114100.00000"
+      },
+      "daily_net_creation_proxy_cny": "956491380.000000",
+      "five_day": {
+        "start": "2026-12-23",
+        "end": "2026-12-30",
+        "net_creation_cny_daily_sum": "14251308750.000000",
+        "net_creation_cny_endpoint_nav": "14398850070.000000",
+        "initial_aum_cny": "601292481439.040000",
+        "net_creation_pct_initial_aum": "0.02370112580801464857374334719",
+        "endpoint_pct_initial_aum": "0.02394649943990656501474433321",
+        "hypothetical_abs_3pct_alert": false,
+        "threshold_is_unvalidated": true,
+        "method_difference_warning": "daily NAV-weighted flow and endpoint-NAV flow are different proxies; retain both"
+      },
+      "investor_identity_attributable": false,
+      "trade_signal_authorized": false,
+      "missing_denominator_is_null": true,
+      "method_note": "ETF-wide primary issuance/redemption proxy; no investor identity or actual broker cash flow proven"
+    },
+    "latest_available_trading_day": "2026-12-30",
+    "latest_complete_four_etf_factor_date": "2026-12-30",
+    "factor_quality": {
+      "exchange_shares_via_official_providers": true,
+      "NAV_from_Eastmoney_not_original_fund_report": true,
+      "corporate_actions_explicitly_verified": false,
+      "market_float_denominators_available": false,
+      "first_available_at": "2026-12-31T11:56:04.601192+08:00",
+      "national_team_investor_identified": false
+    }
+  }
+}
