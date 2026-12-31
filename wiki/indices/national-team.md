@@ -12,10 +12,15 @@ Source-backed **captured observations**, not broker fills. Latest failed attempt
 
 | Source class | Trade/record date | Run ID | Recorded status | Evidence |
 | --- | --- | --- | --- | --- |
+| V5 independent horizon path | 2027-01-01 | 53000946120-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_left_outcomes_v5/2027-01-01/53000946120-a1.json) |
+| V5 continuous paper ledger | 2027-01-01 | 53000946120-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_paper_accounts_v5/2027-01-01/53000946120-a1.json) |
+| V5 dated event router | 2027-01-01 | 53000568426-a1 | NO_NEW_FUNDING_EVENT | [JSON](../../records/national_team_router/2027-01-01/53000568426-a1.json) |
+| Official policy source observations | 2027-01-01 | 53000568426-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_policy/2027-01-01/53000568426-a1.json) |
 | ETF source attempts | 2027-01-01 | 53000119919 | SHARES_NAV_HISTORY_OBSERVED_NOT_PIT_HISTORICAL_SIGNALS | [JSON](../../records/national_team_etf/2027-01-01/53000119919-a1.json) |
 | Four-fund merged funding | 2027-01-01 | 53000119919 | MERGE_DONE_CALENDAR_UNAVAILABLE | [JSON](../../records/national_team_merged/2027-01-01/53000119919-a1.json) |
 | CSI300 stock research watches | 2027-01-01 | 53000119919-a1 | WATCHLIST_BUILD_UNAVAILABLE | [JSON](../../records/national_team_watch/2027-01-01/53000119919-a1.json) |
 | Official exchange PCF attempts | 2027-01-01 | 53000119919 | SSE_PCF_FETCHED_BUT_NOT_VERIFIED | [JSON](../../records/national_team_pcf/2027-01-01/53000119919-a1.json) |
+| V3 dated market and four-ETF replay | 2026-12-31 | 53000430248-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_v3/2026-12-31/53000430248-a1.json) |
 | V5 independent horizon path | 2026-12-31 | 52927864790-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_left_outcomes_v5/2026-12-31/52927864790-a1.json) |
 | V5 continuous paper ledger | 2026-12-31 | 52927864790-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_paper_accounts_v5/2026-12-31/52927864790-a1.json) |
 | V5 dated event router | 2026-12-31 | 52927764662-a1 | WAIT_LATEST_SESSION_EVIDENCE | [JSON](../../records/national_team_router/2026-12-31/52927764662-a1.json) |
