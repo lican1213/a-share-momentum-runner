@@ -1,0 +1,9 @@
+{
+  "status": "WATCHLIST_BUILD_UNAVAILABLE",
+  "errors": [
+    "ValueError:no dated ETF funding event available; cannot select stocks"
+  ],
+  "input_etf_record": "records/national_team_merged/2027-01-02/53168458128-a1.json",
+  "capture_time": "2027-01-02T00:49:59.371988+08:00",
+  "no_broker_orders": true
+}
