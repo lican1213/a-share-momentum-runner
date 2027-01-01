@@ -2,7 +2,7 @@
 id: GENERATED-NATIONAL-TEAM
 type: log
 status: maintained
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 # 国家队四ETF与股票追踪实际运行索引
 
@@ -12,6 +12,10 @@ Source-backed **captured observations**, not broker fills. Latest failed attempt
 
 | Source class | Trade/record date | Run ID | Recorded status | Evidence |
 | --- | --- | --- | --- | --- |
+| ETF source attempts | 2027-01-02 | 53168458128 | SHARES_NAV_HISTORY_OBSERVED_NOT_PIT_HISTORICAL_SIGNALS | [JSON](../../records/national_team_etf/2027-01-02/53168458128-a1.json) |
+| Four-fund merged funding | 2027-01-02 | 53168458128 | MERGE_DONE_CALENDAR_UNAVAILABLE | [JSON](../../records/national_team_merged/2027-01-02/53168458128-a1.json) |
+| CSI300 stock research watches | 2027-01-02 | 53168458128-a1 | WATCHLIST_BUILD_UNAVAILABLE | [JSON](../../records/national_team_watch/2027-01-02/53168458128-a1.json) |
+| Official exchange PCF attempts | 2027-01-02 | 53168458128 | SSE_PCF_FETCHED_BUT_NOT_VERIFIED | [JSON](../../records/national_team_pcf/2027-01-02/53168458128-a1.json) |
 | V5 independent horizon path | 2027-01-01 | 53111709564-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_left_outcomes_v5/2027-01-01/53111709564-a1.json) |
 | V5 continuous paper ledger | 2027-01-01 | 53111709564-a1 | NO_STATUS_FIELD | [JSON](../../records/national_team_paper_accounts_v5/2027-01-01/53111709564-a1.json) |
 | V5 dated event router | 2027-01-01 | 53111469991-a1 | NO_NEW_FUNDING_EVENT | [JSON](../../records/national_team_router/2027-01-01/53111469991-a1.json) |

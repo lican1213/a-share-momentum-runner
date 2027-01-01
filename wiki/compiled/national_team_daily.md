@@ -2,7 +2,7 @@
 id: NT-COMPILED-DAILY
 type: compiled
 status: maintained
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 # 国家队相关ETF资金与V5模拟盘观察简报
 
@@ -10,7 +10,7 @@ updated: 2027-01-01
 
 **主线：法定主体低频披露与四沪深300ETF高频资金代理分开 → V3资金观察 → V5四组纸面账户与同额510300对照；旧S1/S2仅历史。**
 
-- 最新ETF源采集尝试：[run 53111131862](../../records/national_team_etf/2027-01-01/53111131862-a1.json)；状态 `SHARES_NAV_HISTORY_OBSERVED_NOT_PIT_HISTORICAL_SIGNALS`；日期 2027-01-01。
+- 最新ETF源采集尝试：[run 53168458128](../../records/national_team_etf/2027-01-02/53168458128-a1.json)；状态 `SHARES_NAV_HISTORY_OBSERVED_NOT_PIT_HISTORICAL_SIGNALS`；日期 2027-01-02。
 **通知取证入口：原始业务ID（不是已通知回执）**
 - 独立冻结意向仅证明纸面计划，不是账户执行；比较原始业务ID后才判断是否为新B类事件。
 - VERIFIED_FREEZE_INTENT 2026-12-28；首次归档 2026-12-29T03:23:09.412387+08:00；拟执行 2026-12-29；ID 2026-12-28:DEEP_DIP:000338, 2026-12-28:DEEP_DIP:600089, 2026-12-28:R_BOUNCE:000425, 2026-12-28:R_BOUNCE:600111, 2026-12-28:SHALLOW_DIP:600019, 2026-12-28:SHALLOW_DIP:600905；[原件](../../records/national_team_left_entry_v5/2026-12-29/52367264958-a1.json)。
