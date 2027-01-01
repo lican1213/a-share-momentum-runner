@@ -12,6 +12,7 @@ This file lists **every commit available in this checkout**, not merely curated 
 
 | Date | Commit | Author | Change |
 | --- | --- | --- | --- |
+| 2027-01-01 | [e4c7bd8d24](https://github.com/lican1213/a-share-momentum-runner/commit/e4c7bd8d24eea58129836d300cc61068f1718ada) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2027-01-01 | [cacb83b8eb](https://github.com/lican1213/a-share-momentum-runner/commit/cacb83b8eb9f91d3810207ea8cfc519f5d1b4717) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 53180819087 [skip ci] |
 | 2027-01-01 | [ea8befa0be](https://github.com/lican1213/a-share-momentum-runner/commit/ea8befa0be938f3116f2829f639994eeca2e7c0a) | github-actions[bot] | docs(wiki): rebuild indexes from archived national-team evidence [skip ci] |
 | 2027-01-01 | [bdac6b4c0e](https://github.com/lican1213/a-share-momentum-runner/commit/bdac6b4c0e7db84923984793804c554ff0ac6042) | github-actions[bot] | records(exp0014): append V5 three-arm cash ledger and OHLC feedback 53177153473 [skip ci] |
